@@ -154,25 +154,32 @@ quiz:
 
 املأ الجدول ده بعد التطبيق:
 
-| المعلومة | النتيجة |
-|---|---|
-| نظام التشغيل | ............ |
-| إصدار النظام | ............ |
-| نوع المعالج CPU | ............ |
-| حجم RAM | ............ |
-| مساحة Storage | ............ |
-| اسم البرنامج الأول | ............ |
-| اسم البرنامج الثاني | ............ |
+<table class="fill-table">
+  <thead>
+    <tr><th scope="col">المعلومة</th><th scope="col">النتيجة</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">نظام التشغيل</th><td><input type="text" aria-label="نتيجة: نظام التشغيل" placeholder="اكتب هنا" /></td></tr>
+    <tr><th scope="row">إصدار النظام</th><td><input type="text" aria-label="نتيجة: إصدار النظام" placeholder="اكتب هنا" /></td></tr>
+    <tr><th scope="row">نوع المعالج CPU</th><td><input type="text" aria-label="نتيجة: نوع المعالج" placeholder="اكتب هنا" /></td></tr>
+    <tr><th scope="row">حجم RAM</th><td><input type="text" aria-label="نتيجة: حجم الذاكرة RAM" placeholder="اكتب هنا" /></td></tr>
+    <tr><th scope="row">مساحة Storage</th><td><input type="text" aria-label="نتيجة: مساحة التخزين" placeholder="اكتب هنا" /></td></tr>
+    <tr><th scope="row">اسم البرنامج الأول</th><td><input type="text" aria-label="نتيجة: اسم البرنامج الأول" placeholder="اكتب هنا" /></td></tr>
+    <tr><th scope="row">اسم البرنامج الثاني</th><td><input type="text" aria-label="نتيجة: اسم البرنامج الثاني" placeholder="اكتب هنا" /></td></tr>
+  </tbody>
+</table>
 
 ## تحدي: اعرف جهازك
 
-- [ ] حدّد نظام التشغيل وإصداره.
-- [ ] اعرف نوع المعالج.
-- [ ] اعرف حجم الـRAM.
-- [ ] اعرف مساحة التخزين.
-- [ ] افتح أداة مراقبة العمليات.
-- [ ] شغّل برنامجين ولاحظ العمليات المرتبطة بيهم.
-- [ ] اكتب الفرق بين RAM وStorage بأسلوبك.
+<ul class="check-list">
+  <li><input type="checkbox" id="chk-os" /><label for="chk-os">حدّد نظام التشغيل وإصداره.</label></li>
+  <li><input type="checkbox" id="chk-cpu" /><label for="chk-cpu">اعرف نوع المعالج.</label></li>
+  <li><input type="checkbox" id="chk-ram" /><label for="chk-ram">اعرف حجم الـRAM.</label></li>
+  <li><input type="checkbox" id="chk-storage" /><label for="chk-storage">اعرف مساحة التخزين.</label></li>
+  <li><input type="checkbox" id="chk-monitor" /><label for="chk-monitor">افتح أداة مراقبة العمليات.</label></li>
+  <li><input type="checkbox" id="chk-programs" /><label for="chk-programs">شغّل برنامجين ولاحظ العمليات المرتبطة بيهم.</label></li>
+  <li><input type="checkbox" id="chk-answer" /><label for="chk-answer">اكتب الفرق بين RAM وStorage بأسلوبك.</label></li>
+</ul>
 
 **معيار النجاح:** تقدر تشرح مكونات جهازك الأساسية، وتفهم إن البرامج بتستخدم موارد الجهاز من خلال نظام التشغيل.
 
