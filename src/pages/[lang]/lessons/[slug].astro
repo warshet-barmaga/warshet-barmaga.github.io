@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
+import Quiz from '../../../components/Quiz.astro';
 import { ui, allLessons } from '../../../data/modules';
 
 export async function getStaticPaths() {
@@ -43,6 +44,17 @@ const title = `${entry.data.title} — ${t.brand}`;
     <article class="prose">
       <Content />
     </article>
+
+    {entry.data.quiz && entry.data.quiz.length > 0 && (
+      <Quiz
+        items={entry.data.quiz}
+        title={t.quizTitle}
+        intro={t.quizIntro}
+        okText={t.quizCorrect}
+        noText={t.quizWrong}
+        resetText={t.quizReset}
+      />
+    )}
 
     <div class="pager">
       {prev && openable(prev.status) ? (
