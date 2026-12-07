@@ -139,7 +139,7 @@ export const ui = {
     brandLatin: 'A WORKSHOP IN ARABIC',
     tagline: 'Watch, build, test, ship.',
     nav: { home: 'Home', about: 'About', roadmap: 'Roadmap', projects: 'Projects', resources: 'Resources' },
-    switchTo: 'العربية',
+    switchTo: 'Arabic',
     heroKicker: 'DevOps and DevSecOps from zero',
     heroLead: 'A hands-on workshop in Arabic: 14 modules and 146 lessons from the foundations to a portfolio. Every lesson is taught in Arabic and every step runs on your own machine or in the browser.',
     start: 'Start learning',
