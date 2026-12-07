@@ -1,0 +1,16 @@
+---
+import { ui, type LessonInfo } from '../data/modules';
+interface Props { lesson: LessonInfo; lang: 'ar' | 'en' }
+const { lesson, lang } = Astro.props;
+const t = ui[lang];
+const open = lesson.status === 'published' || lesson.status === 'updated';
+---
+<div class="lesson-row">
+  <span class="idx">{String(lesson.index).padStart(2, '0')}</span>
+  {open ? (
+    <a class="title" href={`/${lang}/lessons/${lesson.slug}/`}>{lang === 'ar' ? lesson.ar : lesson.en}</a>
+  ) : (
+    <span class="planned">{lang === 'ar' ? lesson.ar : lesson.en}</span>
+  )}
+  <span class={`status status-${lesson.status}`}>{t.status[lesson.status]}</span>
+</div>
