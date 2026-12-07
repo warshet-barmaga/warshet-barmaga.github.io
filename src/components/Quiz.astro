@@ -1,0 +1,65 @@
+---
+export interface QuizItem {
+  q: string;
+  options: string[];
+  answer: number;
+  explain?: string;
+}
+
+interface Props {
+  items: QuizItem[];
+  title: string;
+  intro?: string;
+  okText: string;
+  noText: string;
+  resetText: string;
+}
+
+const { items, title, intro, okText, noText, resetText } = Astro.props;
+const safe = (item: QuizItem) => Math.min(Math.max(item.answer, 1), item.options.length) - 1;
+---
+
+<form class="quiz-wrap">
+  <section class="quiz" aria-labelledby="quiz-title">
+    <h2 class="sec" id="quiz-title">{title}</h2>
+    {intro && <p class="sec-sub">{intro}</p>}
+
+    {items.map((item, qi) => {
+      const name = `q${qi + 1}`;
+      const ok = safe(item);
+      return (
+        <div class="q">
+          <p class="q-t">
+            <span class="q-n">{qi + 1}</span>
+            <span>{item.q}</span>
+          </p>
+          {item.options.map((opt, oi) => (
+            <>
+              <input
+                class={oi === ok ? 'q-in is-ok' : 'q-in is-no'}
+                type="radio"
+                name={name}
+                id={`${name}o${oi + 1}`}
+                value={`${oi + 1}`}
+              />
+              <label class={oi === ok ? 'q-lb ok-lb' : 'q-lb'} for={`${name}o${oi + 1}`}>
+                {opt}
+              </label>
+            </>
+          ))}
+          <p class="q-fb q-fb-ok" aria-live="polite">
+            <span class="q-mark" aria-hidden="true">✓</span>
+            <span>{okText}{item.explain ? ` ${item.explain}` : ''}</span>
+          </p>
+          <p class="q-fb q-fb-no" aria-live="polite">
+            <span class="q-mark" aria-hidden="true">✕</span>
+            <span>{noText}</span>
+          </p>
+        </div>
+      );
+    })}
+  </section>
+  <div class="quiz-actions">
+    <input type="reset" class="btn btn-ghost" value={resetText} />
+  </div>
+</form>
