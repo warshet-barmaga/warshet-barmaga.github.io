@@ -5,8 +5,9 @@ interface Props {
   title: string;
   lang: 'ar' | 'en';
   emptyText: string;
+  channelLabel: string;
 }
-const { youtubeId, title, emptyText } = Astro.props;
+const { youtubeId, title, emptyText, channelLabel } = Astro.props;
 ---
 <div class="video">
   {youtubeId ? (
@@ -18,8 +19,12 @@ const { youtubeId, title, emptyText } = Astro.props;
       allowfullscreen
     ></iframe>
   ) : (
-    <p class="video-empty">
-      {emptyText} · <a href={links.youtube} target="_blank" rel="noopener">{links.youtube}</a>
-    </p>
+    <div class="video-empty">
+      <p>{emptyText}</p>
+      <a class="video-link" href={links.youtube} target="_blank" rel="noopener">
+        <span class="video-ico" aria-hidden="true">▶</span>
+        <span>{channelLabel}</span>
+      </a>
+    </div>
   )}
 </div>
