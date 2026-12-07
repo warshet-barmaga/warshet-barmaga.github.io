@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModuleCard from '../../components/ModuleCard.astro';
+import LessonCard from '../../components/LessonCard.astro';
+import { modules, ui, totalLessons, publishedLessons, links } from '../../data/modules';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ar' } }, { params: { lang: 'en' } }];
+}
+const lang = Astro.params.lang as 'ar' | 'en';
+const t = ui[lang];
+const title = lang === 'ar' ? 'ورشة البرمجة | DevOps وDevSecOps من الصفر بالعربي' : 'Warshet Barmaga | DevOps and DevSecOps from zero';
+const desc = t.heroLead;
+---
+<BaseLayout lang={lang} title={title} description={desc} path="/">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="kicker">{t.heroKicker}</span>
+        <h1 class="hero-title">
+          {lang === 'ar' ? <>اتفرج، نفّذ، اختبر، <em>وابنِ</em>.</> : <>Watch, build, test, <em>ship</em>.</>}
+        </h1>
+        <p class="lede">{t.heroLead}</p>
+        <div class="btns">
+          <a class="btn btn-primary" href={publishedLessons[0] ? `/${lang}/lessons/${publishedLessons[0].slug}/` : `/${lang}/roadmap/`}>{t.start}</a>
+          <a class="btn btn-ghost" href={`/${lang}/roadmap/`}>{t.seeRoadmap}</a>
+        </div>
+        <p class="note">{t.freeNote}</p>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <pre><span class="p">$</span> whoami
+learner@warsha
+<span class="p">$</span> ls modules/
+<span class="c">00-foundations 01-linux 02-git</span>
+<span class="p">$</span> docker compose up -d
+<span class="ok">[+] Running 3/3</span>
+<span class="p">$</span> git push origin main
+<span class="c"># GitHub Actions → Pages</span>
+<span class="ok">→ warshet-barmaga.github.io</span></pre>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><b>{modules.length}</b><span>{t.modulesWord}</span></div>
+      <div class="stat"><b>{totalLessons}</b><span>{t.lessonsWord}</span></div>
+      <div class="stat"><b>100%</b><span>{lang === 'ar' ? 'بالعربي' : 'Arabic'}</span></div>
+      <div class="stat"><b>0</b><span>{lang === 'ar' ? 'اشتراكات' : 'subscriptions'}</span></div>
+    </section>
+
+    <section class="block">
+      <p class="sec-kicker">Roadmap</p>
+      <h2 class="sec">{t.roadmapTitle}</h2>
+      <p class="sec-sub">{t.roadmapLead}</p>
+      <div class="grid grid-2">
+        {modules.slice(0, 6).map((m) => <ModuleCard m={m} lang={lang} />)}
+      </div>
+      <div class="btns" style="margin-top:16px">
+        <a class="btn btn-ghost" href={`/${lang}/roadmap/`}>{t.seeRoadmap}</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="sec-kicker">Lessons</p>
+      <h2 class="sec">{t.latestTitle}</h2>
+      {publishedLessons.length ? (
+        <div class="grid grid-2">
+          {publishedLessons.slice(0, 4).map((l) => <LessonCard lesson={l} lang={lang} />)}
+        </div>
+      ) : (
+        <p class="sec-sub">{t.latestEmpty}</p>
+      )}
+    </section>
+
+    <section class="block">
+      <p class="sec-kicker">How it works</p>
+      <h2 class="sec">{t.howTitle}</h2>
+      <div class="grid grid-4">
+        {t.how.map((h, i) => (
+          <div class="card">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{h.t}</h3>
+            <p>{h.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="sec-kicker">Project</p>
+      <h2 class="sec">{t.projectTitle}</h2>
+      <p class="sec-sub">{t.projectBody}</p>
+      <div class="grid grid-3">
+        <a class="card" href={links.youtube} target="_blank" rel="noopener">
+          <h3>{t.channel}</h3>
+          <p>youtube.com/@warshet_barmaga</p>
+        </a>
+        <a class="card" href={links.github} target="_blank" rel="noopener">
+          <h3>GitHub</h3>
+          <p>github.com/warshet-barmaga</p>
+        </a>
+        <a class="card" href={links.killercoda} target="_blank" rel="noopener">
+          <h3>{t.labs}</h3>
+          <p>killercoda.com/warshet-barmaga</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
