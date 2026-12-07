@@ -1,4 +1,6 @@
 ---
+import { ui } from '../data/modules';
+
 interface Props {
   lang: 'ar' | 'en';
   path: string;
@@ -7,6 +9,6 @@ interface Props {
 const { lang, path, hasAlt = true } = Astro.props;
 const other = lang === 'ar' ? 'en' : 'ar';
 const href = hasAlt ? `/${other}${path}` : `/${other}/`;
-const label = other === 'en' ? 'English' : 'العربية';
+const label = ui[lang].switchTo;
 ---
 <a class="lang" href={href} hreflang={other} lang={other} title={label}>{label}</a>
