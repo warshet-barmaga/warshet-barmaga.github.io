@@ -1,0 +1,47 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { ui } from '../data/modules';
+
+interface Props {
+  lang: 'ar' | 'en';
+  path: string;
+  hasAlt?: boolean;
+}
+const { lang, path, hasAlt = true } = Astro.props;
+const t = ui[lang];
+const items = [
+  { href: `/${lang}/`, label: t.nav.home, match: '/' },
+  { href: `/${lang}/about/`, label: t.nav.about, match: '/about/' },
+  { href: `/${lang}/roadmap/`, label: t.nav.roadmap, match: '/roadmap/' },
+  { href: `/${lang}/projects/`, label: t.nav.projects, match: '/projects/' },
+  { href: `/${lang}/resources/`, label: t.nav.resources, match: '/resources/' },
+];
+---
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href={`/${lang}/`}>
+      <img src="/logo.svg" alt="" width="38" height="38" />
+      <span class="brand-txt">
+        {t.brand}
+        <small>{t.brandLatin}</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label={t.menu}>
+      {items.map((it) => (
+        <a href={it.href} aria-current={path === it.match ? 'page' : undefined}>{it.label}</a>
+      ))}
+      <LanguageSwitcher lang={lang} path={path} hasAlt={hasAlt} />
+    </nav>
+
+    <details class="menu">
+      <summary aria-label={t.menu}>☰</summary>
+      <nav aria-label={t.menu}>
+        {items.map((it) => (
+          <a href={it.href}>{it.label}</a>
+        ))}
+        <LanguageSwitcher lang={lang} path={path} hasAlt={hasAlt} />
+      </nav>
+    </details>
+  </div>
+</header>
