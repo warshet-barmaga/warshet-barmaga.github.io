@@ -1,0 +1,14 @@
+---
+import { ui, type ModuleInfo } from '../data/modules';
+interface Props { m: ModuleInfo; lang: 'ar' | 'en' }
+const { m, lang } = Astro.props;
+const t = ui[lang];
+---
+<a class="mod-card" href={`/${lang}/modules/${m.slug}/`}>
+  <span class="mod-num">{String(m.n).padStart(2, '0')}</span>
+  <span>
+    <h3>{lang === 'ar' ? m.ar : m.en}</h3>
+    <p class="en">{lang === 'ar' ? m.en : m.ar}</p>
+  </span>
+  <span class="mod-count">{m.count} {t.lessonsWord}</span>
+</a>
