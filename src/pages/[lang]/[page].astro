@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModuleCard from '../../components/ModuleCard.astro';
+import LessonCard from '../../components/LessonCard.astro';
+import { modules, ui, totalLessons, lessonsOf, links } from '../../data/modules';
+
+export function getStaticPaths() {
+  const pages = ['about', 'roadmap', 'projects', 'resources'];
+  return ['ar', 'en'].flatMap((lang) => pages.map((page) => ({ params: { lang, page } })));
+}
+const lang = Astro.params.lang as 'ar' | 'en';
+const page = Astro.params.page as string;
+const t = ui[lang];
+const titles: Record<string, { ar: string; en: string }> = {
+  about: { ar: 'عن الورشة', en: 'About the workshop' },
+  roadmap: { ar: 'خارطة التعلم', en: 'Learning roadmap' },
+  projects: { ar: 'المشاريع', en: 'Projects' },
+  resources: { ar: 'المكتبة', en: 'Resources' },
+};
+const title = `${titles[page][lang]} — ${t.brand}`;
+const desc = t.roadmapLead;
+---
+<BaseLayout lang={lang} title={title} description={desc} path={`/${page}/`}>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="sec-kicker">{page}</p>
+      <h1>{titles[page][lang]}</h1>
+      {page === 'roadmap' && <p>{t.roadmapLead}</p>}
+      {page === 'about' && <p>{t.heroLead}</p>}
+      {page === 'projects' && <p>{t.projectBody}</p>}
+      {page === 'resources' && <p>{t.freeNote}</p>}
+    </div>
+
+    {page === 'roadmap' && (
+      <section class="block">
+        <p class="sec-sub">{t.statusNote}</p>
+        <div class="grid">
+          {modules.map((m) => (
+            <details class="card" open={m.n === 0}>
+              <summary style="cursor:pointer">
+                <strong>{String(m.n).padStart(2, '0')} — {lang === 'ar' ? m.ar : m.en}</strong>
+                <span class="mod-count" style="margin-inline-start:8px">{m.count} {t.lessonsWord}</span>
+              </summary>
+              <p style="margin-top:8px">{lang === 'ar' ? m.blurb.ar : m.blurb.en}</p>
+              <div style="margin-top:10px">
+                {lessonsOf(m).map((l) => <LessonCard lesson={l} lang={lang} />)}
+              </div>
+            </details>
+          ))}
+        </div>
+        <div class="stats" style="margin-top:20px">
+          <div class="stat"><b>{modules.length}</b><span>{t.modulesWord}</span></div>
+          <div class="stat"><b>{totalLessons}</b><span>{t.lessonsWord}</span></div>
+          <div class="stat"><b>{modules.filter((m) => m.count >= 14).length}</b><span>{lang === 'ar' ? 'موديول كبير' : 'big modules'}</span></div>
+          <div class="stat"><b>{totalLessons - 1}</b><span>{t.status.planned}</span></div>
+        </div>
+      </section>
+    )}
+
+    {page === 'about' && (
+      <section class="block">
+        <div class="grid grid-2">
+          <div class="card"><h3>{t.roadmapTitle}</h3><p>{t.roadmapLead}</p></div>
+          <div class="card"><h3>{t.howTitle}</h3><p>{t.how.map((h) => h.t).join(' · ')}</p></div>
+        </div>
+        <div class="btns" style="margin-top:18px">
+          <a class="btn btn-primary" href={`/${lang}/roadmap/`}>{t.seeRoadmap}</a>
+          <a class="btn btn-ghost" href={links.youtube} target="_blank" rel="noopener">{t.channel}</a>
+        </div>
+      </section>
+    )}
+
+    {page === 'projects' && (
+      <section class="block">
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="num">01</span>
+            <h3>Warsha Deploy</h3>
+            <p>{t.projectBody}</p>
+          </div>
+          <div class="card">
+            <span class="num">02</span>
+            <h3>{lang === 'ar' ? 'مشروع التخرج' : 'Capstone'}</h3>
+            <p>{lang === 'ar' ? 'مشروع كامل في Module 13: كود، CI/CD، نشر، مراقبة، وREADME يشرحه لصاحب العمل.' : 'A complete project in module 13: code, CI/CD, deployment, monitoring, and a README that explains it to an employer.'}</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {page === 'resources' && (
+      <section class="block">
+        <div class="grid grid-3">
+          <a class="card" href={links.youtube} target="_blank" rel="noopener"><h3>{t.channel}</h3><p>youtube.com/@warshet_barmaga</p></a>
+          <a class="card" href={links.roadmapRepo} target="_blank" rel="noopener"><h3>{lang === 'ar' ? 'مواد المنهج' : 'Course material'}</h3><p>github.com/warshet-barmaga/devops-roadmap</p></a>
+          <a class="card" href={links.killercoda} target="_blank" rel="noopener"><h3>{t.labs}</h3><p>killercoda.com/warshet-barmaga</p></a>
+        </div>
+        <div style="margin-top:18px">
+          <h2 class="sec">{t.roadmapTitle}</h2>
+          <div class="grid grid-2">
+            {modules.slice(0, 4).map((m) => <ModuleCard m={m} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
