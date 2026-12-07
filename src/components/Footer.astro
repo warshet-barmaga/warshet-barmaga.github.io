@@ -1,0 +1,31 @@
+---
+import { ui, links } from '../data/modules';
+interface Props { lang: 'ar' | 'en' }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="/logo.svg" alt="" width="34" height="34" />
+      <div>
+        <strong>{t.brand}</strong>
+        <p>{t.footerNote}</p>
+      </div>
+    </div>
+    <nav class="foot-links" aria-label={t.menu}>
+      <a href={`/${lang}/`}>{t.nav.home}</a>
+      <a href={`/${lang}/about/`}>{t.nav.about}</a>
+      <a href={`/${lang}/roadmap/`}>{t.nav.roadmap}</a>
+      <a href={`/${lang}/projects/`}>{t.nav.projects}</a>
+      <a href={`/${lang}/resources/`}>{t.nav.resources}</a>
+      <a href={links.youtube} rel="noopener" target="_blank">{t.channel}</a>
+      <a href={links.github} rel="noopener" target="_blank">GitHub</a>
+      <a href={links.killercoda} rel="noopener" target="_blank">Killercoda</a>
+    </nav>
+  </div>
+  <div class="wrap foot-note">
+    <span>© 2026 {t.brand}</span>
+    <span>GitHub Pages · Astro · Tailwind CSS</span>
+  </div>
+</footer>
