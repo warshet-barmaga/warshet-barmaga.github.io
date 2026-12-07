@@ -108,7 +108,7 @@ export const ui = {
     openModule: 'افتح الموديول',
     howTitle: 'طريقة التعلم',
     how: [
-      { t: 'اتفرج', d: 'فيديو قصير لكل درس على القناة، بالعربي وبهوية واحدة.' },
+      { t: 'اتفرج', d: 'فيديو قصير لكل درس على القناة، بالعربي.' },
       { t: 'نفّذ', d: 'نفس الخطوات على جهازك، أو على لاب تفاعلي في المتصفح.' },
       { t: 'اختبر', d: 'تحدي بعد كل موديول يثبت إن اللي اتعلمته اتقفل.' },
       { t: 'وابنِ', d: 'مشروع بيكبر معاك لحد ما يبقى بورتفوليو تتكلم عنه.' },
@@ -156,7 +156,7 @@ export const ui = {
     openModule: 'Open module',
     howTitle: 'How the workshop works',
     how: [
-      { t: 'Watch', d: 'A short video for every lesson on the channel, in Arabic, one consistent style.' },
+      { t: 'Watch', d: 'A short video for every lesson on the channel, in Arabic.' },
       { t: 'Build', d: 'The same steps on your machine, or in an interactive browser lab.' },
       { t: 'Test', d: 'A challenge after each module that proves the material stuck.' },
       { t: 'Ship', d: 'One project that grows with you until it is portfolio work.' },
