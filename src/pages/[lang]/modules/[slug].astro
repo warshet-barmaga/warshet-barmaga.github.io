@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LessonCard from '../../../components/LessonCard.astro';
+import { modules, lessonsOf, ui } from '../../../data/modules';
+
+export function getStaticPaths() {
+  return ['ar', 'en'].flatMap((lang) =>
+    modules.map((m) => ({ params: { lang, slug: m.slug }, props: { m } }))
+  );
+}
+const { m } = Astro.props;
+const lang = Astro.params.lang as 'ar' | 'en';
+const t = ui[lang];
+const lessons = lessonsOf(m);
+const title = `${lang === 'ar' ? m.ar : m.en} — ${t.brand}`;
+const desc = lang === 'ar' ? m.blurb.ar : m.blurb.en;
+---
+<BaseLayout lang={lang} title={title} description={desc} path={`/modules/${m.slug}/`}>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="sec-kicker">{t.moduleLabel} {String(m.n).padStart(2, '0')}</p>
+      <h1>{lang === 'ar' ? m.ar : m.en}</h1>
+      <p>{lang === 'ar' ? m.blurb.ar : m.blurb.en}</p>
+    </div>
+    <section class="block">
+      <div class="lesson-meta">
+        <span class="pill">{m.count} {t.lessonsWord}</span>
+        <span class="pill">{lessons.filter((l) => l.status === 'published' || l.status === 'updated').length} {t.status.published}</span>
+      </div>
+      <div class="grid">
+        {lessons.map((l) => <LessonCard lesson={l} lang={lang} />)}
+      </div>
+      <p class="sec-sub" style="margin-top:18px">{t.statusNote}</p>
+      <div class="btns">
+        <a class="btn btn-ghost" href={`/${lang}/roadmap/`}>{t.seeRoadmap}</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
