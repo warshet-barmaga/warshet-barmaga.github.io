@@ -16,6 +16,20 @@ const lessons = defineCollection({
     githubUrl: z.string().optional(),
     description: z.string(),
     prereq: z.string().optional(),
+    quiz: z
+      .array(
+        z
+          .object({
+            q: z.string(),
+            options: z.array(z.string()).min(2),
+            answer: z.number().int().min(1),
+            explain: z.string().optional(),
+          })
+          .refine((v) => v.answer <= v.options.length, {
+            message: 'quiz answer index is larger than the number of options',
+          })
+      )
+      .optional(),
   }),
 });
 
