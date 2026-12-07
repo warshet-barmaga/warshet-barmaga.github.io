@@ -52,7 +52,7 @@ export const modules: ModuleInfo[] = [
 
 const m0Titles: { ar: string; en: string; status: Status }[] = [
   { ar: 'الكمبيوتر بيشتغل إزاي؟', en: 'How Does a Computer Work?', status: 'published' },
-  { ar: 'يعني إيه نظام تشغيل؟', en: 'What Is an Operating System?', status: 'planned' },
+  { ar: 'الملفات والمجلدات والمسارات والامتدادات', en: 'Files, Folders, Paths and Extensions', status: 'planned' },
   { ar: 'الـ Terminal: أول أداة في إيدك', en: 'The Terminal: Your First Tool', status: 'planned' },
   { ar: 'الـ Filesystem والمسارات', en: 'The Filesystem and Paths', status: 'planned' },
   { ar: 'يعني إيه Process؟', en: 'What Is a Process?', status: 'planned' },
