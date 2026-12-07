@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: 'ar' | 'en';
+  title: string;
+  description: string;
+  path: string;
+  hasAlt?: boolean;
+}
+const { lang, title, description, path, hasAlt = true } = Astro.props;
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const site = Astro.site ?? new URL('https://warshet-barmaga.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+const other = lang === 'ar' ? 'en' : 'ar';
+const altHref = hasAlt ? `/${other}${path}` : `/${other}/`;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {hasAlt && <link rel="alternate" hreflang={other} href={new URL(altHref, site).href} />}
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#101827" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
+    <Header lang={lang} path={path} hasAlt={hasAlt} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
