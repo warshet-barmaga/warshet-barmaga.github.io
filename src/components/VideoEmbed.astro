@@ -1,0 +1,25 @@
+---
+import { links } from '../data/modules';
+interface Props {
+  youtubeId?: string;
+  title: string;
+  lang: 'ar' | 'en';
+  emptyText: string;
+}
+const { youtubeId, title, emptyText } = Astro.props;
+---
+<div class="video">
+  {youtubeId ? (
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  ) : (
+    <p class="video-empty">
+      {emptyText} · <a href={links.youtube} target="_blank" rel="noopener">{links.youtube}</a>
+    </p>
+  )}
+</div>
