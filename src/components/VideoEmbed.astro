@@ -6,8 +6,10 @@ interface Props {
   lang: 'ar' | 'en';
   emptyText: string;
   channelLabel: string;
+  watchLabel: string;
 }
-const { youtubeId, title, emptyText, channelLabel } = Astro.props;
+const { youtubeId, title, lang, emptyText, channelLabel, watchLabel } = Astro.props;
+const watchUrl = youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : '';
 ---
 <div class="video">
   {youtubeId ? (
@@ -28,3 +30,11 @@ const { youtubeId, title, emptyText, channelLabel } = Astro.props;
     </div>
   )}
 </div>
+{youtubeId && (
+  <p class="video-cta-row">
+    <a class="video-cta" href={watchUrl} target="_blank" rel="noopener">
+      <span class="video-ico" aria-hidden="true">▶</span>
+      <span>{watchLabel}</span>
+    </a>
+  </p>
+)}
