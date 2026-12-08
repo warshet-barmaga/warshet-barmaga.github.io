@@ -29,6 +29,9 @@ button.sec{background:transparent;color:var(--text);border:1px solid var(--line)
 .out .cmd{color:var(--teal)} .out .err{color:var(--red)} .out .dim{color:var(--muted)}
 #term{height:380px;direction:ltr;padding:8px;background:#060b14}
 .xterm{height:100%}
+#term{overflow:hidden}
+.xterm .xterm-viewport{background-color:#060b14!important;scrollbar-width:thin;scrollbar-color:#223049 #060b14}
+html,body{overflow-x:hidden}
 .hint{padding:8px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace}
 @media(max-width:600px){html,body{font-size:16px}.wrap{padding:10px 8px 30px}#editor{height:260px}#term{height:340px}}
 </style>
