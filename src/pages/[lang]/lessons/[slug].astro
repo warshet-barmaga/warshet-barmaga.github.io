@@ -25,6 +25,10 @@ const prev = i > 0 ? list[i - 1] : undefined;
 const next = i >= 0 && i < list.length - 1 ? list[i + 1] : undefined;
 const openable = (s: string) => s === 'published' || s === 'updated';
 const title = `${entry.data.title} — ${t.brand}`;
+const rawDur = entry.data.duration ?? '';
+const durMatch = rawDur.match(/^([0-9][0-9:.\u2013\u2014-]*)\s*(.*)$/);
+const durNum = durMatch ? durMatch[1] : '';
+const durUnit = durMatch ? durMatch[2] : rawDur;
 ---
 <BaseLayout lang={lang} title={title} description={entry.data.description} path={`/lessons/${entry.data.slug}/`} hasAlt={false}>
   <div class="wrap">
@@ -32,7 +36,7 @@ const title = `${entry.data.title} — ${t.brand}`;
       <p class="sec-kicker">{t.moduleLabel} {String(entry.data.module).padStart(2, '0')} · {t.lessonLabel} {String(entry.data.lesson).padStart(2, '0')}</p>
       <h1>{entry.data.title}</h1>
       <div class="lesson-meta">
-        <span class="pill">{t.duration}: {entry.data.duration ?? '—'}</span>
+        <span class="pill">{t.duration}: {durNum ? <span class="dur-num">{durNum}</span> : '—'}{durUnit && <span> {durUnit}</span>}</span>
         <span class={`status status-${entry.data.status}`}>{t.status[entry.data.status as 'published']}</span>
         {entry.data.prereq && <span class="pill">{t.prereq}: {entry.data.prereq}</span>}
         {entry.data.githubUrl && <a class="pill" href={entry.data.githubUrl} target="_blank" rel="noopener">{t.onGitHub}</a>}
