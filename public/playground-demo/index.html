@@ -179,11 +179,12 @@ say(C.t+'ورشة البرمجة - terminal تجريبي. اكتب help'+C.x);pr
 /* tabs */
 function show(n){
   for(const i of [1,2]){document.getElementById('p'+i).classList.toggle('active',i===n);document.getElementById('t'+i).setAttribute('aria-selected',i===n)}
-  if(n===2){fit.fit();term.focus()}
+  if(n===2){fit.fit();setTimeout(()=>{fit.fit();term.scrollToBottom()},80);setTimeout(()=>fit.fit(),400);term.focus()}
 }
 document.getElementById('t1').onclick=()=>show(1);
 document.getElementById('t2').onclick=()=>show(2);
 document.getElementById('focusTerm').onclick=()=>term.focus();
+if(document.fonts)document.fonts.ready.then(()=>{term.options.fontFamily="'JetBrains Mono',monospace"});
 addEventListener('resize',()=>{if(document.getElementById('p2').classList.contains('active'))fit.fit()});
 </script>
 </body>
