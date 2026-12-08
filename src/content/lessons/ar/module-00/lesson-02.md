@@ -308,4 +308,186 @@ my-first-devops-project/
 - الـExtension مؤشر على نوع الـFile، مش هو النوع نفسه، وتغييره مش بيغيّر المحتوى.
 - على Linux الأسماء حساسة لحالة الحروف.
 
+## Labs: تمارين عملية
+
+سِت تمارين متدرجة على اللي في الدرس، من قراءة مكانك بـ`pwd` لحد بناء شجرة مشروع كاملة. كل لاب فيه هدفه، خطواته، النتيجة المتوقعة، وإزاي تتأكد إنك عملته صح. نفّذهم بالترتيب، ولو أمر فشل ارجع للخطوة اللي قبله.
+
+<ul class="lab-nav">
+  <li><a href="#lab-1">1 · اعرف مكانك</a></li>
+  <li><a href="#lab-2">2 · أول شجرة Folders</a></li>
+  <li><a href="#lab-3">3 · Files في مكانها</a></li>
+  <li><a href="#lab-4">4 · Absolute وRelative لنفس الـFile</a></li>
+  <li><a href="#lab-5">5 · الـRelative Path بيتكسر</a></li>
+  <li><a href="#lab-6">6 · مشروعك الأول وحساسية الحروف</a></li>
+</ul>
+
+<a id="lab-1"></a>
+
+### لاب 1: اعرف مكانك
+
+**المستوى والوقت:** مبتدئ · 5 دقايق
+
+**الهدف:** تفتح الـTerminal وتقرا مكانك الحالي ومحتوى الـFolder، وتتأكد إن اللي بيطلع Absolute Path.
+
+```bash
+pwd
+ls
+cd
+pwd
+```
+
+**الخطوات:**
+
+1. افتح الـTerminal: PowerShell على Windows، أو Terminal على macOS وLinux.
+2. اكتب `pwd` واضغط Enter، وسجّل السطر اللي طلع.
+3. اكتب `ls`، وشوف الأسماء اللي ظهرت.
+4. اكتب `cd` لوحدها من غير أي حاجة بعدها، وبعدين `pwd` تاني.
+
+> **النتيجة المتوقعة:** `pwd` بترجع سطر واحد بيبدأ بشرطة `/`. و`ls` بتعرض أسماء Files وFolders، أو مفيش حاجة لو الـFolder فاضي. وبعد `cd` لوحدها، الـPath بيرجع لـHome بتاعك.
+
+**إزاي تتأكد:** لو أول حرف في ناتج `pwd` شرطة، يبقى ده Absolute Path. ولو `ls` ما عرضتش حاجة، يبقى الـFolder فاضي فعلًا مش إنك غلطت.
+
+<a id="lab-2"></a>
+
+### لاب 2: أول شجرة Folders
+
+**المستوى والوقت:** مبتدئ · 8 دقايق
+
+**الهدف:** تنشئ Folders متداخلة وتتأكد من الشكل الشجري بنفسك.
+
+```bash
+mkdir -p lab-paths/src lab-paths/docs
+cd lab-paths
+pwd
+ls
+ls -R
+```
+
+**الخطوات:**
+
+1. من الـHome، اكتب الـCommand `mkdir -p` اللي فوق مرة واحدة.
+2. ادخل جوه الـFolder الجديد بـ`cd lab-paths`.
+3. اكتب `pwd` علشان تشوف الـPath الجديد بتاعك.
+4. اكتب `ls`، وبعدين `ls -R`.
+
+> **النتيجة المتوقعة:** `pwd` بيرجع الـPath الحالي وبعده `/lab-paths`. و`ls` بيعرض `docs` و`src`. و`ls -R` بيعرض سطرين بأسماء الـFolders، وتحت كل واحد منهم مفيش حاجة لأنهم فاضيين.
+
+**إزاي تتأكد:** لو `ls -R` عرض `./docs:` و`./src:` فاضيين، يبقى الشجرة اتعملت صح. ولو الـCommand طلع خطأ في PowerShell، استخدم `mkdir` العادي لكل Folder لوحده.
+
+<a id="lab-3"></a>
+
+### لاب 3: Files في مكانها
+
+**المستوى والوقت:** متوسط · 8 دقايق
+
+**الهدف:** تنشئ Files جوه Folders معينة بـRelative Path، وتشوف الفرق لما تكتب اسم الـFile لوحده.
+
+```bash
+touch src/app.py docs/README.md
+ls src
+ls docs
+touch app.py
+ls
+```
+
+**الخطوات:**
+
+1. وإنت جوه `lab-paths`، اكتب الـCommand الأول علشان تعمل File في `src` وFile تاني في `docs`.
+2. اتأكد بـ`ls` جوه كل Folder: `ls src` و`ls docs`.
+3. دلوقتي اكتب `touch app.py` من غير Path، وبعدين `ls`.
+
+> **النتيجة المتوقعة:** `ls src` بيعرض `app.py`. و`ls docs` بيعرض `README.md`. والـCommand التالت بيعمل File `app.py` في Folder `lab-paths` نفسه، فبيظهر معاك جنب `docs` و`src`.
+
+**إزاي تتأكد:** لو `app.py` ظهر مرتين في مكانين مختلفين، يبقى فهمت إن الـRelative Path هو اللي بيحدد المكان. لو عايز تمسحه بعدين، سيبها للدرس الجاي.
+
+<a id="lab-4"></a>
+
+### لاب 4: Absolute Path وRelative Path لنفس الـFile
+
+**المستوى والوقت:** متوسط · 10 دقايق
+
+**الهدف:** توصل لنفس الـFile بطريقتين وتقارن بينهم.
+
+```bash
+cd lab-paths
+pwd
+ls src/app.py
+ls /home/your-user/lab-paths/src/app.py
+```
+
+**الخطوات:**
+
+1. ادخل Folder `lab-paths`.
+2. اكتب `pwd` وخد الناتج بالظبط، ده بداية الـAbsolute Path بتاعك.
+3. اكتب `ls src/app.py` وشوف الرد.
+4. اكتب `ls`، وبعدها الصق ناتج `pwd` وبعده `/src/app.py`.
+
+> **النتيجة المتوقعة:** الـCommands الاتنين بيطبعوا نفس اسم الـFile: `src/app.py`. الأول Relative وبيتقاس من مكانك، والتاني Absolute وبيبدأ من الـRoot.
+
+**إزاي تتأكد:** لو الـCommand الـAbsolute فشل، يبقى إنت لازقت Path مش بتاعك إنت. ارجع لناتج `pwd` واستخدمه بالحرف.
+
+<a id="lab-5"></a>
+
+### لاب 5: الـRelative Path بيتكسر
+
+**المستوى والوقت:** متوسط · 8 دقايق
+
+**الهدف:** تحس بنفسك ليه الـRelative Path بيتقاس من مكانك، وتشوف رسالة الخطأ الحقيقية.
+
+```bash
+cd lab-paths/src
+ls docs
+cd /home/your-user/lab-paths
+ls docs
+```
+
+**الخطوات:**
+
+1. ادخل جوه Folder `src`.
+2. اكتب `ls docs` وإنت جوه `src`.
+3. اطلع لـFolder المشروع بـAbsolute Path (ناتج `pwd` بتاعك وبعده `/lab-paths`).
+4. اكتب `ls docs` تاني.
+
+> **النتيجة المتوقعة:** المرة الأولى هترجع رسالة زي `ls: cannot access docs: No such file or directory`، وهي نفس الرسالة اللي شفتها في أول الدرس. والمرة التانية بعد ما رجعت لـFolder المشروع، الـCommand هيشتغل عادي.
+
+**إزاي تتأكد:** نفس الـCommand بالحرف فشل من مكان ونجح من مكان تاني. ده بالظبط معنى إن الـRelative Path بيتقاس من مكانك، مش من مكان الـFile.
+
+<a id="lab-6"></a>
+
+### لاب 6: مشروعك الأول وحساسية حالة الأحرف
+
+**المستوى والوقت:** متوسط–متقدم · 15 دقيقة
+
+**الهدف:** تبني شجرة مشروع كاملة، تتأكد منها، وتجرّب بنفسك إن Linux بيفرّق بين الحروف الكبيرة والصغيرة.
+
+```bash
+mkdir -p my-first-devops-project/src my-first-devops-project/config my-first-devops-project/logs my-first-devops-project/docs
+cd my-first-devops-project
+touch src/app.py config/settings.json logs/app.log docs/README.md
+ls -R
+pwd
+touch src/Main.py src/main.py
+ls src
+```
+
+**الخطوات:**
+
+1. من الـHome، اعمل الـFolders الأربعة بـCommand `mkdir -p` واحد.
+2. ادخل المشروع بـ`cd my-first-devops-project`.
+3. اعمل الـFiles الأربعة بـCommand `touch` واحد بـRelative Paths.
+4. اكتب `ls -R` واتأكد من الشجرة كلها، وبعدين `pwd` وخد الـPath.
+5. اعمل File في `src` اسمه `Main.py`، وFile تاني في نفس الـFolder اسمه `main.py`.
+6. اكتب `ls src` وقارن.
+
+> **النتيجة المتوقعة:** `ls -R` بيعرض الـFolders الأربعة، وتحت كل واحد الـFile بتاعه. و`pwd` بيرجع Path المشروع، فالـAbsolute Path لـ`app.py` هو ناتج `pwd` وبعده `/src/app.py`. و`ls src` في الآخر بيعرض تلات أسماء: `Main.py` و`main.py` و`app.py`.
+
+**إزاي تتأكد:** لو `ls src` عرض `Main.py` و`main.py` كأنهم حاجتين مختلفين، يبقى أثبتت إن Linux حساس لحالة الأحرف، وإن الـPath الكامل لازم يطابق الاسم بالحرف.
+
+## معيار النجاح
+
+1. تقدر تعمل شجرة المشروع من غير ما تفتح File Manager.
+2. تشرح الفرق بين الـAbsolute Path والـRelative Path بمثال من جهازك إنت.
+3. تحدد الـAbsolute Path لأي File جوه مشروعك باستخدام `pwd`.
+4. تعرف إن اسم الـFile على Linux لازم يطابق حالة الحروف.
+
 **الدرس الجاي:** الـ Terminal: أول أداة في إيدك — هنبدأ نستخدم بإيدينا Commands زي `pwd` و`ls` و`cd`، ونضيف عليهم Commands جديدة، ونتحرك بين الـFolders وننشئ وننسخ وننقل ونحذف من غير ما نفتح File Manager.
