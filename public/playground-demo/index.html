@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ديمو الـ Playground | ورشة البرمجة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+<style>
+:root{--bg:#101827;--panel:#0b1220;--line:#223049;--text:#E9ECF2;--muted:#9aa5b8;--teal:#2DD4BF;--amber:#F0B429;--red:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:16px 12px 40px}
+h1{font-size:1.4rem;margin:8px 0 4px;color:var(--teal)}
+p.lead{margin:0 0 14px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:0}
+.tab{flex:1;padding:12px 8px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;background:var(--panel);color:var(--muted);font:600 1rem 'Cairo',sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--bg);color:var(--teal);border-color:var(--teal)}
+.pane{border:1px solid var(--line);border-radius:0 0 10px 10px;background:var(--panel);padding:0;display:none}
+.pane.active{display:block}
+.note{padding:10px 12px;font-size:.9rem;color:var(--amber);border-top:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);direction:ltr}
+.bar span{font:400 .85rem 'JetBrains Mono',monospace;color:var(--muted)}
+button.run{background:var(--teal);color:#06231f;border:0;border-radius:8px;padding:10px 20px;font:700 1rem 'Cairo',sans-serif;cursor:pointer;min-height:44px}
+button.sec{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:600 .9rem 'Cairo',sans-serif;cursor:pointer;min-height:44px;margin-inline-start:8px}
+#editor{height:280px;direction:ltr}
+.out{direction:ltr;text-align:left;background:#060b14;border-top:1px solid var(--line);font:400 15px/1.5 'JetBrains Mono',monospace;padding:10px 12px;min-height:150px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.out .cmd{color:var(--teal)} .out .err{color:var(--red)} .out .dim{color:var(--muted)}
+#term{height:380px;direction:ltr;padding:8px;background:#060b14}
+.xterm{height:100%}
+.hint{padding:8px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace}
+@media(max-width:600px){html,body{font-size:16px}.wrap{padding:10px 8px 30px}#editor{height:260px}#term{height:340px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>جرّب بإيدك: Playground</h1>
+<p class="lead">ده ديمو للفكرة. اكتب كود أو أوامر وشوف النتيجة فورًا، كله جوه المتصفح.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">محرر الكود</button>
+<button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">التيرمينال</button>
+</div>
+
+<section class="pane active" id="p1" role="tabpanel">
+<div class="bar"><span>main.js</span><div><button class="sec" id="reset">رجّع الأصل</button><button class="run" id="run">▶ Run</button></div></div>
+<div id="editor"></div>
+<div class="out" id="out"><span class="dim">$ node main.js<br>اضغط Run عشان تشوف النتيجة هنا.</span></div>
+<div class="note">بيئة تجريب في المتصفح: الكود بيشتغل عندك على جهازك، ومش بيتحفظ.</div>
+</section>
+
+<section class="pane" id="p2" role="tabpanel">
+<div class="bar"><span>saif@warsha: ~</span><button class="sec" id="focusTerm">اكتب هنا ⌨</button></div>
+<div id="term"></div>
+<div class="hint">جرّب: help · ls · cd projects · mkdir app · echo hi &gt; a.txt · cat a.txt</div>
+<div class="note">بيئة تجريب في المتصفح: ملفات وهمية بتتمسح لما تقفل الصفحة، ومش لينكس حقيقي.</div>
+</section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+<script>
+const SAMPLE=`// اكتب كودك هنا واضغط Run
+const name = "ورشة البرمجة";
+let count = 3;
+
+console.log("أهلاً في " + name);
+
+for (let i = 1; i <= count; i++) {
+  console.log("السطر رقم", i);
+}
+
+// جرب تمسح القوس الأخير وشوف الـ error
+`;
+/* ---------- Monaco + Run ---------- */
+let editor;
+require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs'}});
+require(['vs/editor/editor.main'],function(){
+  monaco.editor.defineTheme('warsha',{base:'vs-dark',inherit:true,rules:[],colors:{'editor.background':'#0b1220'}});
+  editor=monaco.editor.create(document.getElementById('editor'),{value:SAMPLE,language:'javascript',theme:'warsha',
+    fontFamily:"'JetBrains Mono',monospace",fontSize:15,minimap:{enabled:false},automaticLayout:true,scrollBeyondLastLine:false,wordWrap:'on',lineNumbersMinChars:3,padding:{top:8}});
+  window.__editorReady=true;
+});
+const out=document.getElementById('out');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fmt(a){return a.map(v=>{if(typeof v==='string')return v;try{return typeof v==='object'?JSON.stringify(v):String(v)}catch(e){return String(v)}}).join(' ')}
+document.getElementById('run').onclick=function(){
+  if(!editor)return;
+  const code=editor.getValue();
+  let html='<span class="cmd">$ node main.js</span>\n';
+  const log=(cls)=>(...a)=>{html+=(cls?'<span class="'+cls+'">':'')+esc(fmt(a))+(cls?'</span>':'')+'\n'};
+  const fake={log:log(),info:log(),warn:log(),error:log('err'),debug:log()};
+  try{ new Function('console',code)(fake); }
+  catch(e){ html+='<span class="err">'+esc((e&&e.name||'Error')+': '+(e&&e.message||e))+'</span>\n'; }
+  out.innerHTML=html; out.scrollTop=out.scrollHeight;
+};
+document.getElementById('reset').onclick=()=>{if(editor)editor.setValue(SAMPLE)};
+
+/* ---------- Terminal with in-memory FS ---------- */
+const mk=()=>({t:'d',c:{}}), fl=s=>({t:'f',c:s});
+const root=mk();
+root.c.home=mk(); root.c.home.c.saif=mk();
+const h=root.c.home.c.saif.c;
+h.projects=mk(); h.projects.c.warsha=mk(); h.projects.c.warsha.c['README.md']=fl('# ورشة البرمجة\n');
+h.projects.c.warsha.c['hello.js']=fl('console.log("hello")\n');
+h.notes=mk(); h['welcome.txt']=fl('Welcome to the playground!\n');
+let cwd=['home','saif'];
+const HOME=['home','saif'];
+function resolve(p){
+  let parts=p.startsWith('/')?[]:cwd.slice();
+  if(p==='~'||p.startsWith('~/')){parts=HOME.slice();p=p.slice(2)}
+  for(const s of p.split('/')){ if(!s||s==='.')continue; if(s==='..'){parts.pop()}else parts.push(s)}
+  return parts;
+}
+function node(parts){let n=root;for(const s of parts){if(!n||n.t!=='d'||!(s in n.c))return null;n=n.c[s]}return n}
+const path=parts=>'/'+parts.join('/');
+const term=new Terminal({fontFamily:"'JetBrains Mono',monospace",fontSize:15,cursorBlink:true,convertEol:true,theme:{background:'#060b14',foreground:'#E9ECF2',cursor:'#2DD4BF'}});
+const fit=new FitAddon.FitAddon(); term.loadAddon(fit);
+term.open(document.getElementById('term'));
+const C={t:'\x1b[36m',g:'\x1b[32m',b:'\x1b[34m',r:'\x1b[31m',x:'\x1b[0m'};
+function prompt(){const d=cwd.join('/')===HOME.join('/')?'~':path(cwd).replace('/home/saif','~');term.write(C.g+'saif@warsha'+C.x+':'+C.b+d+C.x+'$ ')}
+function say(s){term.write(s.replace(/\n/g,'\r\n')+'\r\n')}
+function run(line){
+  const m=line.match(/^\s*echo\s+(.*?)\s*>\s*(\S+)\s*$/);
+  if(m){const f=resolve(m[2]),name=f.pop(),d=node(f);
+    if(!d||d.t!=='d')return say('bash: '+m[2]+': No such file or directory');
+    d.c[name]=fl(m[1].replace(/^["']|["']$/g,'')+'\n');return}
+  const a=line.trim().split(/\s+/),cmd=a[0],args=a.slice(1);
+  switch(cmd){
+  case'':return;
+  case'pwd':return say(path(cwd));
+  case'ls':{const n=node(args[0]?resolve(args[0]):cwd);
+    if(!n)return say("ls: cannot access '"+args[0]+"': No such file or directory");
+    if(n.t==='f')return say(args[0]);
+    return say(Object.keys(n.c).sort().map(k=>n.c[k].t==='d'?C.b+k+'/'+C.x:k).join('  '))}
+  case'cd':{const p=resolve(args[0]||'~'),n=node(p);
+    if(!n)return say('bash: cd: '+args[0]+': No such file or directory');
+    if(n.t!=='d')return say('bash: cd: '+args[0]+': Not a directory');
+    cwd=p;return}
+  case'mkdir':{if(!args[0])return say('mkdir: missing operand');
+    for(const x of args){const p=resolve(x),nm=p.pop(),d=node(p);
+      if(!d||d.t!=='d')say("mkdir: cannot create directory '"+x+"': No such file or directory");
+      else if(nm in d.c)say("mkdir: cannot create directory '"+x+"': File exists");
+      else d.c[nm]=mk()}return}
+  case'touch':{if(!args[0])return say('touch: missing file operand');
+    for(const x of args){const p=resolve(x),nm=p.pop(),d=node(p);
+      if(!d||d.t!=='d')say("touch: cannot touch '"+x+"': No such file or directory");
+      else if(!(nm in d.c))d.c[nm]=fl('')}return}
+  case'echo':return say(args.join(' ').replace(/^["']|["']$/g,''));
+  case'cat':{if(!args[0])return say('cat: missing file operand');
+    for(const x of args){const n=node(resolve(x));
+      if(!n)say('cat: '+x+': No such file or directory');
+      else if(n.t==='d')say('cat: '+x+': Is a directory');
+      else term.write(n.c.replace(/\n/g,'\r\n'))}return}
+  case'rm':{const r=args.includes('-r'),fs=args.filter(x=>x[0]!=='-');
+    if(!fs.length)return say('rm: missing operand');
+    for(const x of fs){const p=resolve(x),nm=p.pop(),d=node(p);
+      if(!d||!(nm in d.c))say("rm: cannot remove '"+x+"': No such file or directory");
+      else if(d.c[nm].t==='d'&&!r)say("rm: cannot remove '"+x+"': Is a directory (use rm -r)");
+      else delete d.c[nm]}return}
+  case'clear':return term.write('\x1b[2J\x1b[3J\x1b[H');
+  case'help':return say('الأوامر المتاحة:\n  pwd            المكان الحالي\n  ls [dir]       اعرض الملفات\n  cd <dir>       ادخل فولدر (cd .. للرجوع)\n  mkdir <dir>    اعمل فولدر\n  touch <file>   اعمل ملف فاضي\n  echo hi > f    اكتب في ملف\n  cat <file>     اقرا ملف\n  rm [-r] <x>    امسح\n  clear          نضّف الشاشة');
+  default:return say(C.r+'bash: '+cmd+': command not found'+C.x+' (جرّب help)');
+  }
+}
+let buf='';
+term.onData(d=>{
+  for(const ch of d){
+    if(ch==='\r'){term.write('\r\n');const l=buf;buf='';run(l);prompt()}
+    else if(ch==='\x7f'||ch==='\b'){if(buf){buf=buf.slice(0,-1);term.write('\b \b')}}
+    else if(ch>=' '&&ch!=='\x7f'){buf+=ch;term.write(ch)}
+  }
+});
+say(C.t+'ورشة البرمجة - terminal تجريبي. اكتب help'+C.x);prompt();
+/* tabs */
+function show(n){
+  for(const i of [1,2]){document.getElementById('p'+i).classList.toggle('active',i===n);document.getElementById('t'+i).setAttribute('aria-selected',i===n)}
+  if(n===2){fit.fit();term.focus()}
+}
+document.getElementById('t1').onclick=()=>show(1);
+document.getElementById('t2').onclick=()=>show(2);
+document.getElementById('focusTerm').onclick=()=>term.focus();
+addEventListener('resize',()=>{if(document.getElementById('p2').classList.contains('active'))fit.fit()});
+</script>
+</body>
+</html>
