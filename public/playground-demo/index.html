@@ -48,7 +48,7 @@ html,body{overflow-x:hidden}
 <section class="pane active" id="p1" role="tabpanel">
 <div class="bar"><span>main.js</span><div><button class="sec" id="reset">رجّع الأصل</button><button class="run" id="run">▶ Run</button></div></div>
 <div id="editor"></div>
-<div class="out" id="out"><span class="dim">$ node main.js<br>اضغط Run عشان تشوف النتيجة هنا.</span></div>
+<div class="out" id="out"><span class="dim">$ node main.js<br>Press Run to see the output here.</span></div>
 <div class="note">بيئة تجريب في المتصفح: الكود بيشتغل عندك على جهازك، ومش بيتحفظ.</div>
 </section>
 
@@ -64,17 +64,17 @@ html,body{overflow-x:hidden}
 <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
 <script>
-const SAMPLE=`// اكتب كودك هنا واضغط Run
-const name = "ورشة البرمجة";
+const SAMPLE=`// Write your code here, then press Run
+const name = "Warsha";
 let count = 3;
 
-console.log("أهلاً في " + name);
+console.log("Hello " + name);
 
 for (let i = 1; i <= count; i++) {
-  console.log("السطر رقم", i);
+  console.log("Line", i);
 }
 
-// جرب تمسح القوس الأخير وشوف الـ error
+// Try removing the closing brace to see an error
 `;
 /* ---------- Monaco + Run ---------- */
 let editor;
@@ -105,7 +105,7 @@ const mk=()=>({t:'d',c:{}}), fl=s=>({t:'f',c:s});
 const root=mk();
 root.c.home=mk(); root.c.home.c.saif=mk();
 const h=root.c.home.c.saif.c;
-h.projects=mk(); h.projects.c.warsha=mk(); h.projects.c.warsha.c['README.md']=fl('# ورشة البرمجة\n');
+h.projects=mk(); h.projects.c.warsha=mk(); h.projects.c.warsha.c['README.md']=fl('# Warsha\n');
 h.projects.c.warsha.c['hello.js']=fl('console.log("hello")\n');
 h.notes=mk(); h['welcome.txt']=fl('Welcome to the playground!\n');
 let cwd=['home','saif'];
@@ -163,8 +163,8 @@ function run(line){
       else if(d.c[nm].t==='d'&&!r)say("rm: cannot remove '"+x+"': Is a directory (use rm -r)");
       else delete d.c[nm]}return}
   case'clear':return term.write('\x1b[2J\x1b[3J\x1b[H');
-  case'help':return say('الأوامر المتاحة:\n  pwd            المكان الحالي\n  ls [dir]       اعرض الملفات\n  cd <dir>       ادخل فولدر (cd .. للرجوع)\n  mkdir <dir>    اعمل فولدر\n  touch <file>   اعمل ملف فاضي\n  echo hi > f    اكتب في ملف\n  cat <file>     اقرا ملف\n  rm [-r] <x>    امسح\n  clear          نضّف الشاشة');
-  default:return say(C.r+'bash: '+cmd+': command not found'+C.x+' (جرّب help)');
+  case'help':return say('Available commands:\n  pwd            print working directory\n  ls [dir]       list files\n  cd <dir>       change directory (cd .. to go up)\n  mkdir <dir>    make a directory\n  touch <file>   create an empty file\n  echo hi > f    write text to a file\n  cat <file>     show a file\n  rm [-r] <x>    remove\n  clear          clear the screen');
+  default:return say(C.r+'bash: '+cmd+': command not found'+C.x+' (try help)');
   }
 }
 let buf='';
@@ -175,7 +175,7 @@ term.onData(d=>{
     else if(ch>=' '&&ch!=='\x7f'){buf+=ch;term.write(ch)}
   }
 });
-say(C.t+'ورشة البرمجة - terminal تجريبي. اكتب help'+C.x);prompt();
+say(C.t+'Warsha playground terminal. Type help to start.'+C.x);prompt();
 /* tabs */
 function show(n){
   for(const i of [1,2]){document.getElementById('p'+i).classList.toggle('active',i===n);document.getElementById('t'+i).setAttribute('aria-selected',i===n)}
