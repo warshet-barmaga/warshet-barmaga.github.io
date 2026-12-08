@@ -1053,3 +1053,33 @@ details.menu {
   color: var(--color-muted);
   text-decoration: line-through;
 }
+
+/* ---------- lesson video: watch-on-YouTube call to action ---------- */
+.video-cta-row {
+  margin: -4px 0 26px;
+}
+
+.video-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--color-teal);
+  color: #08131a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.video-cta:hover {
+  background: #4ce3d0;
+  text-decoration: none;
+}
+
+.video-cta:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
