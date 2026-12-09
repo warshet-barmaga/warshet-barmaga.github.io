@@ -136,7 +136,6 @@ export const ui = {
     skip: 'تخطَّ إلى المحتوى',
     menu: 'القائمة',
     channel: 'القناة على يوتيوب',
-    labs: 'لابات Killercoda',
     repo: 'المستودع على GitHub',
   },
   en: {
@@ -190,7 +189,6 @@ export const ui = {
     skip: 'Skip to content',
     menu: 'Menu',
     channel: 'YouTube channel',
-    labs: 'Killercoda labs',
     repo: 'GitHub repository',
   },
 } as const;
@@ -199,5 +197,4 @@ export const links = {
   youtube: 'https://www.youtube.com/@warshet_barmaga',
   github: 'https://github.com/warshet-barmaga',
   roadmapRepo: 'https://github.com/warshet-barmaga/devops-roadmap',
-  killercoda: 'https://killercoda.com/warshet-barmaga',
 };
