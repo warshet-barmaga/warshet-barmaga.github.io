@@ -1,0 +1,149 @@
+---
+interface Props {
+  lang: 'ar' | 'en';
+  slug: string;
+  total: number;
+}
+const { lang, slug, total } = Astro.props;
+const t =
+  lang === 'ar'
+    ? {
+        mark: 'خلصت الدرس',
+        marked: 'خلصت الدرس ✓',
+        title: 'تقدمك',
+        hintOut: 'سجّل دخولك بـGitHub علشان نحفظ تقدمك في الدروس.',
+        hintIn: 'تقدمك محفوظ على حسابك، وتقدر ترجع تكمل من أي جهاز.',
+        hintFail: 'تعذّر الحفظ، جرّب تاني بعد لحظة.',
+      }
+    : {
+        mark: 'Mark as done',
+        marked: 'Done ✓',
+        title: 'Your progress',
+        hintOut: 'Sign in with GitHub so we can save your progress.',
+        hintIn: 'Your progress is saved to your account and follows you across devices.',
+        hintFail: 'Could not save just now. Try again in a moment.',
+      };
+---
+<section
+  class="lesson-progress"
+  data-lesson-progress
+  data-lesson={slug}
+  data-total={total}
+  data-state="out"
+  data-signed-copy={t.hintIn}
+  data-signed-out-copy={t.hintOut}
+  data-fail-copy={t.hintFail}
+>
+  <div class="lp-head">
+    <h2>{t.title}</h2>
+    <span class="lp-count" data-count dir="ltr">0 / {total}</span>
+  </div>
+
+  <div class="lp-bar-wrap" aria-hidden="true">
+    <div class="lp-bar" data-bar></div>
+  </div>
+
+  <div class="lp-actions">
+    <button class="lp-btn" type="button" data-complete data-label={t.mark} data-done-label={t.marked}>
+      {t.mark}
+    </button>
+    <p class="lp-hint" data-hint>{t.hintOut}</p>
+  </div>
+</section>
+
+<style>
+  .lesson-progress {
+    margin: 34px 0 10px;
+    padding: 18px 20px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+
+  .lp-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .lp-head h2 {
+    margin: 0;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .lp-count {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-teal);
+  }
+
+  .lp-bar-wrap {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-ink-deep);
+    border: 1px solid var(--color-line);
+    overflow: hidden;
+  }
+
+  .lp-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-teal), #34d399);
+    transition: width 0.35s ease;
+  }
+
+  .lp-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .lp-btn {
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-2);
+    color: var(--color-paper);
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+
+  .lp-btn:hover {
+    border-color: var(--color-teal);
+    color: #fff;
+  }
+
+  .lp-btn[data-done='1'] {
+    border-color: rgba(45, 212, 191, 0.5);
+    background: rgba(45, 212, 191, 0.14);
+    color: #9ef3e6;
+  }
+
+  .lp-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .lp-hint {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 620px) {
+    .lesson-progress {
+      padding: 16px 14px;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/student-progress.js';
+</script>

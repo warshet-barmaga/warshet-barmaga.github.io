@@ -1,6 +1,7 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { ui } from '../data/modules';
+import StudentAuth from './StudentAuth.astro';
 
 interface Props {
   lang: 'ar' | 'en';
@@ -33,6 +34,7 @@ const items = [
         <a href={it.href} aria-current={path === it.match ? 'page' : undefined}>{it.label}</a>
       ))}
       <LanguageSwitcher lang={lang} path={path} hasAlt={hasAlt} />
+      <StudentAuth lang={lang} />
     </nav>
 
     <details class="menu">
@@ -42,6 +44,7 @@ const items = [
           <a href={it.href}>{it.label}</a>
         ))}
         <LanguageSwitcher lang={lang} path={path} hasAlt={hasAlt} />
+        <StudentAuth lang={lang} />
       </nav>
     </details>
   </div>
