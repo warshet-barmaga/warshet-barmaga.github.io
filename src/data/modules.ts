@@ -90,7 +90,7 @@ export const ui = {
     brand: 'ورشة البرمجة',
     brandLatin: 'WARSHET BARMAGA',
     tagline: 'اتفرج، نفّذ، اختبر، وابنِ.',
-    nav: { home: 'الرئيسية', about: 'عن الورشة', roadmap: 'خارطة التعلم', projects: 'المشاريع', resources: 'المكتبة' },
+    nav: { home: 'الرئيسية', about: 'عن الورشة', labs: 'اللابات', roadmap: 'خارطة التعلم', projects: 'المشاريع', resources: 'المكتبة' },
     switchTo: 'English',
     heroKicker: 'DevOps وDevSecOps من الصفر',
     heroLead: 'ورشة برمجة بالعربي: 14 موديول و146 درس من الأساسيات لحد البورتفوليو. كل درس بشرح عربي، وكل خطوة بتنفّذها على جهازك أو من المتصفح.',
@@ -136,7 +136,6 @@ export const ui = {
     skip: 'تخطَّ إلى المحتوى',
     menu: 'القائمة',
     channel: 'القناة على يوتيوب',
-    labs: 'لابات Killercoda',
     repo: 'المستودع على GitHub',
   },
   en: {
@@ -144,7 +143,7 @@ export const ui = {
     brand: 'Warshet Barmaga',
     brandLatin: 'A WORKSHOP IN ARABIC',
     tagline: 'Watch, build, test, ship.',
-    nav: { home: 'Home', about: 'About', roadmap: 'Roadmap', projects: 'Projects', resources: 'Resources' },
+    nav: { home: 'Home', about: 'About', labs: 'Labs', roadmap: 'Roadmap', projects: 'Projects', resources: 'Resources' },
     switchTo: 'Arabic',
     heroKicker: 'DevOps and DevSecOps from zero',
     heroLead: 'A hands-on workshop in Arabic: 14 modules and 146 lessons from the foundations to a portfolio. Every lesson is taught in Arabic and every step runs on your own machine or in the browser.',
@@ -190,7 +189,6 @@ export const ui = {
     skip: 'Skip to content',
     menu: 'Menu',
     channel: 'YouTube channel',
-    labs: 'Killercoda labs',
     repo: 'GitHub repository',
   },
 } as const;
@@ -199,5 +197,4 @@ export const links = {
   youtube: 'https://www.youtube.com/@warshet_barmaga',
   github: 'https://github.com/warshet-barmaga',
   roadmapRepo: 'https://github.com/warshet-barmaga/devops-roadmap',
-  killercoda: 'https://killercoda.com/warshet-barmaga',
 };
