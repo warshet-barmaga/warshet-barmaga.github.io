@@ -6,7 +6,7 @@ lesson: 2
 slug: "module-00-lesson-02"
 language: "ar"
 status: "published"
-duration: "12–15 دقيقة"
+duration: "12:52"
 youtubeId: "AWhCVi_Qwio"
 githubUrl: ""
 description: "يعني إيه File وFolder، وإيه هو الـPath، والفرق بين Absolute Path وRelative Path، ووظيفة الـExtension، وإزاي تنظّم Files مشروع من الـTerminal."
