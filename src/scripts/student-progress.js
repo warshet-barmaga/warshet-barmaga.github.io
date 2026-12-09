@@ -27,16 +27,42 @@ function client() {
 /** the page URL without the OAuth code/state, so the redirect comes back clean */
 const returnUrl = () => window.location.origin + window.location.pathname;
 
-const displayName = (user) => {
+const displayName = (user, profile) => {
   const m = user?.user_metadata ?? {};
-  return m.full_name || m.name || m.user_name || m.preferred_username || (user?.email || '').split('@')[0] || '';
-};
-const avatarUrl = (user) => {
-  const m = user?.user_metadata ?? {};
-  return m.avatar_url || m.picture || '';
+  return (
+    profile?.github_username ||
+    m.user_name ||
+    m.preferred_username ||
+    profile?.full_name ||
+    m.full_name ||
+    m.name ||
+    (user?.email || '').split('@')[0] ||
+    ''
+  );
 };
 
-function paintAuth(root, user) {
+const fullNameOf = (user, profile) => {
+  const m = user?.user_metadata ?? {};
+  return profile?.full_name || m.full_name || m.name || displayName(user, profile);
+};
+
+const avatarUrl = (user, profile) => {
+  const m = user?.user_metadata ?? {};
+  return profile?.avatar_url || m.avatar_url || m.picture || '';
+};
+
+const initialsOf = (label) => {
+  const parts = (label || '')
+    .replace(/[^\p{L}\p{N}\s._-]/gu, ' ')
+    .trim()
+    .split(/[\s._-]+/)
+    .filter(Boolean);
+  if (!parts.length) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2);
+  return parts[0][0] + parts[1][0];
+};
+
+function paintAuth(root, user, profile) {
   const out = root.querySelector('[data-signin]');
   const signed = root.querySelector('[data-signed-in]');
   if (!out || !signed) return;
@@ -44,27 +70,77 @@ function paintAuth(root, user) {
   out.hidden = on;
   signed.hidden = !on;
   if (!on) return;
-  const name = root.querySelector('[data-name]');
+
+  const nameEl = root.querySelector('[data-name]');
   const img = root.querySelector('[data-avatar]');
-  if (name) name.textContent = displayName(user);
-  if (img) {
-    const src = avatarUrl(user);
-    if (src) {
-      img.src = src;
-      img.hidden = false;
-    } else {
-      img.hidden = true;
-    }
+  const initials = root.querySelector('[data-initials]');
+  const label = displayName(user, profile);
+  const full = fullNameOf(user, profile);
+
+  if (nameEl) {
+    nameEl.textContent = label;
+    nameEl.title = full && full !== label ? `${full} (@${label})` : label;
   }
+  if (initials) initials.textContent = initialsOf(label || full);
+
+  if (!img) return;
+  const src = avatarUrl(user, profile);
+  const showInitials = () => {
+    img.hidden = true;
+    if (initials) initials.hidden = false;
+  };
+  if (!src) {
+    showInitials();
+    return;
+  }
+  if (img.getAttribute('src') === src && img.complete && img.naturalWidth > 0) {
+    img.hidden = false;
+    if (initials) initials.hidden = true;
+    return;
+  }
+  img.onload = () => {
+    img.hidden = false;
+    if (initials) initials.hidden = true;
+  };
+  img.onerror = showInitials;
+  showInitials();
+  img.src = src;
+}
+
+const profileCache = new Map();
+
+/** the row the sign-in trigger creates: the GitHub username lives here */
+function loadProfile(sb, userId) {
+  if (!profileCache.has(userId)) {
+    profileCache.set(
+      userId,
+      sb
+        .from('profiles')
+        .select('github_username, full_name, avatar_url')
+        .eq('id', userId)
+        .maybeSingle()
+        .then(({ data }) => data || null)
+        .catch(() => null)
+    );
+  }
+  return profileCache.get(userId);
 }
 
 async function initAuth(roots) {
   const sb = await client();
-  const apply = (session) => roots.forEach((root) => paintAuth(root, session?.user ?? null));
+  const apply = async (session) => {
+    const user = session?.user ?? null;
+    roots.forEach((root) => paintAuth(root, user, null));
+    if (!user) return;
+    const profile = await loadProfile(sb, user.id);
+    if (profile) roots.forEach((root) => paintAuth(root, user, profile));
+  };
 
   const { data } = await sb.auth.getSession();
-  apply(data.session);
-  sb.auth.onAuthStateChange((_event, session) => apply(session));
+  await apply(data.session);
+  sb.auth.onAuthStateChange((_event, session) => {
+    apply(session);
+  });
 
   roots.forEach((root) => {
     root.querySelector('[data-signin]')?.addEventListener('click', () => {
