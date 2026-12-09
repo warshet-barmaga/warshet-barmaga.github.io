@@ -130,12 +130,21 @@ const t = copy[lang];
       finishEl.hidden = done !== tasks.length;
     };
 
+    const blank = () => {
+      const last = out.lastElementChild as HTMLElement | null;
+      if (last && !last.classList.contains('blank')) write('', 'blank');
+    };
+
     const welcome = () => {
-      lab.welcome.forEach((line) => write(line, 'muted'));
+      lab.welcome.forEach((line, i) => {
+        if (i > 0) blank();
+        write(line, 'muted');
+      });
     };
 
     const submit = () => {
       const value = input.value;
+      blank();
       write(promptEl.textContent + value, 'echo');
       input.value = '';
       if (value.trim()) {
@@ -277,12 +286,12 @@ const t = copy[lang];
   .term-body {
     padding: 14px 16px 18px;
     flex: 1 1 auto;
-    min-height: 360px;
-    max-height: 460px;
+    min-height: 380px;
+    max-height: 520px;
     overflow-y: auto;
     font-family: var(--font-mono);
     font-size: 0.86rem;
-    line-height: 1.75;
+    line-height: 2;
     text-align: left;
     cursor: text;
   }
@@ -290,7 +299,12 @@ const t = copy[lang];
   .term-body :global(.out-line) {
     white-space: pre-wrap;
     word-break: break-word;
+    line-height: 2;
     color: var(--color-paper);
+  }
+
+  .term-body :global(.out-line.blank) {
+    height: 1em;
   }
 
   .term-body :global(.out-line.muted) {
@@ -477,8 +491,8 @@ const t = copy[lang];
     }
 
     .term-body {
-      min-height: 300px;
-      max-height: 360px;
+      min-height: 320px;
+      max-height: 420px;
       font-size: 0.8rem;
     }
   }
