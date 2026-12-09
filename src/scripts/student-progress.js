@@ -125,28 +125,45 @@ async function initLesson(root) {
     if (bar) bar.style.width = total ? `${Math.min(100, Math.round((done.size / total) * 100))}%` : '0%';
   };
 
+  const failText = root.dataset.failCopy || '';
+
   btn?.addEventListener('click', async () => {
     if (!user) {
       sb.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: returnUrl() } });
       return;
     }
     btn.disabled = true;
+    let failed = false;
     const stamp = new Date().toISOString();
-    const match = () =>
-      sb.from('lesson_progress').eq('user_id', user.id).eq('course_id', COURSE_ID).eq('lesson_slug', slug);
+    // filters go after the verb: postgrest-js only exposes update/delete on the table builder
+    const rows = () => sb.from('lesson_progress');
+    const narrow = (q) => q.eq('user_id', user.id).eq('course_id', COURSE_ID).eq('lesson_slug', slug);
 
-    if (btn.dataset.done === '1') {
-      await match().delete();
-    } else {
-      const { data: updated } = await match().update({ completed_at: stamp }).select('lesson_slug');
-      if (!updated || updated.length === 0) {
-        await sb
-          .from('lesson_progress')
-          .insert({ user_id: user.id, course_id: COURSE_ID, lesson_slug: slug, completed_at: stamp });
+    try {
+      if (btn.dataset.done === '1') {
+        const { error } = await narrow(rows().delete());
+        if (error) throw error;
+      } else {
+        const { data: updated, error } = await narrow(rows().update({ completed_at: stamp })).select('lesson_slug');
+        if (error) throw error;
+        if (!updated || updated.length === 0) {
+          const { error: insertError } = await rows().insert({
+            user_id: user.id,
+            course_id: COURSE_ID,
+            lesson_slug: slug,
+            completed_at: stamp,
+          });
+          if (insertError) throw insertError;
+        }
       }
+    } catch (error) {
+      failed = true;
+      console.warn('progress write failed', error);
+      if (hint && failText) hint.textContent = failText;
+    } finally {
+      btn.disabled = false;
     }
-    btn.disabled = false;
-    await refresh();
+    if (!failed) await refresh();
   });
 
   await refresh();
