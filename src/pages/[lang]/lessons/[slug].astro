@@ -4,7 +4,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import Quiz from '../../../components/Quiz.astro';
 import TerminalLab from '../../../components/TerminalLab.astro';
-import { ui, allLessons } from '../../../data/modules';
+import LessonProgress from '../../../components/LessonProgress.astro';
+import { ui, allLessons, publishedLessons } from '../../../data/modules';
 
 export async function getStaticPaths() {
   const entries = await getCollection(
@@ -51,6 +52,8 @@ const durUnit = durMatch ? durMatch[2] : rawDur;
     </article>
 
     {entry.data.interactive === 'terminal' && <TerminalLab lang={lang} />}
+
+    <LessonProgress lang={lang} slug={entry.data.slug} total={publishedLessons.length} />
 
     {entry.data.quiz && entry.data.quiz.length > 0 && (
       <Quiz
