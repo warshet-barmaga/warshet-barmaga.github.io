@@ -13,6 +13,7 @@ const t =
         title: 'تقدمك',
         hintOut: 'سجّل دخولك بـGitHub علشان نحفظ تقدمك في الدروس.',
         hintIn: 'تقدمك محفوظ على حسابك، وتقدر ترجع تكمل من أي جهاز.',
+        hintFail: 'تعذّر الحفظ، جرّب تاني بعد لحظة.',
       }
     : {
         mark: 'Mark as done',
@@ -20,6 +21,7 @@ const t =
         title: 'Your progress',
         hintOut: 'Sign in with GitHub so we can save your progress.',
         hintIn: 'Your progress is saved to your account and follows you across devices.',
+        hintFail: 'Could not save just now. Try again in a moment.',
       };
 ---
 <section
@@ -30,6 +32,7 @@ const t =
   data-state="out"
   data-signed-copy={t.hintIn}
   data-signed-out-copy={t.hintOut}
+  data-fail-copy={t.hintFail}
 >
   <div class="lp-head">
     <h2>{t.title}</h2>
