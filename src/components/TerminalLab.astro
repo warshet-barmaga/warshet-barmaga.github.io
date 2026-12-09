@@ -1,0 +1,499 @@
+---
+import { TASKS } from '../scripts/terminal-lab.js';
+
+interface Props {
+  lang?: 'ar' | 'en';
+}
+const { lang = 'ar' } = Astro.props;
+
+const copy = {
+  ar: {
+    title: 'التيرمينال التفاعلي: نفّذ بنفسك',
+    sub: 'تيرمينال شغال جوه الصفحة، بيبدأ من مجلد المشروع اللي في الدرس. اكتب الأمر واضغط Enter، وكل مهمة بتتحقق لوحدها أول ما تنفّذها. مفيش حاجة بتتسجل، ومفيش حاجة بتوصل لجهازك.',
+    tasks: 'المهام',
+    count: (n: number) => `${n}/${TASKS.length}`,
+    reset: 'ابدأ من جديد',
+    inputLabel: 'اكتب الأمر هنا',
+    hint: 'الأمر',
+    done: 'تم',
+    finish: 'خلصت كل المهام',
+    shellTitle: 'warsha@lab: bash',
+  },
+  en: {
+    title: 'Interactive terminal: do it yourself',
+    sub: 'A terminal running in the page with the same training folder as the lesson. Type a command and press Enter; each task checks itself once you run it. Nothing is stored and nothing reaches your machine.',
+    tasks: 'Tasks',
+    count: (n: number) => `${n}/${TASKS.length}`,
+    reset: 'Start over',
+    inputLabel: 'Type a command',
+    hint: 'command',
+    done: 'Done',
+    finish: 'All tasks done',
+    shellTitle: 'warsha@lab: bash',
+  },
+};
+const t = copy[lang];
+---
+
+<section class="lab-block" id="terminal-lab" aria-labelledby="terminal-lab-title">
+  <h2 class="sec" id="terminal-lab-title">{t.title}</h2>
+  <p class="sec-sub">{t.sub}</p>
+
+  <div class="lab-grid">
+    <div class="term-shell" data-shell>
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">{t.shellTitle}</span>
+        <button class="term-reset" type="button" data-reset>{t.reset}</button>
+      </div>
+      <div class="term-body" dir="ltr">
+        <div class="term-out" data-out aria-live="polite" aria-atomic="false"></div>
+        <div class="term-line">
+          <span class="term-prompt" data-prompt></span>
+          <input
+            class="term-input"
+            data-input
+            type="text"
+            aria-label={t.inputLabel}
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="send"
+          />
+        </div>
+      </div>
+    </div>
+
+    <aside class="lab-tasks" aria-labelledby="terminal-tasks-title">
+      <div class="lab-tasks-head">
+        <h3 id="terminal-tasks-title">{t.tasks}</h3>
+        <span class="lab-count" data-count dir="ltr">{t.count(0)}</span>
+      </div>
+      <ol class="lab-list">
+        {TASKS.map((task) => (
+          <li class="lab-item" data-task={task.id}>
+            <span class="lab-tick" aria-hidden="true">✓</span>
+            <span class="lab-text">
+              {task.label}
+              <span class="lab-done">{t.done}</span>
+            </span>
+            <code class="lab-hint" dir="ltr">{task.hint}</code>
+          </li>
+        ))}
+      </ol>
+      <p class="lab-finish" data-finish hidden>{t.finish}</p>
+      <button class="btn btn-ghost lab-reset" type="button" data-reset>{t.reset}</button>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import { createTerminalLab } from '../scripts/terminal-lab.js';
+
+  const root = document.getElementById('terminal-lab');
+  if (root) {
+    const lab = createTerminalLab();
+    const out = root.querySelector('[data-out]') as HTMLElement;
+    const input = root.querySelector('[data-input]') as HTMLInputElement;
+    const promptEl = root.querySelector('[data-prompt]') as HTMLElement;
+    const countEl = root.querySelector('[data-count]') as HTMLElement;
+    const finishEl = root.querySelector('[data-finish]') as HTMLElement;
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-task]'));
+    const shell = root.querySelector('[data-shell]') as HTMLElement;
+    const typed: string[] = [];
+    let cursor = 0;
+
+    const write = (text: string, cls?: string) => {
+      const div = document.createElement('div');
+      div.className = cls ? `out-line ${cls}` : 'out-line';
+      div.textContent = text;
+      out.appendChild(div);
+    };
+
+    const scroll = () => {
+      const body = out.parentElement as HTMLElement;
+      body.scrollTop = body.scrollHeight;
+    };
+
+    const sync = () => {
+      promptEl.textContent = lab.prompt();
+      const tasks = lab.tasks();
+      let done = 0;
+      rows.forEach((row, i) => {
+        const state = tasks[i];
+        row.classList.toggle('is-done', state.done);
+        if (state.done) done += 1;
+      });
+      countEl.textContent = `${done}/${tasks.length}`;
+      countEl.classList.toggle('is-full', done === tasks.length);
+      finishEl.hidden = done !== tasks.length;
+    };
+
+    const blank = () => {
+      const last = out.lastElementChild as HTMLElement | null;
+      if (last && !last.classList.contains('blank')) write('', 'blank');
+    };
+
+    const welcome = () => {
+      lab.welcome.forEach((line, i) => {
+        if (i > 0) blank();
+        write(line, 'muted');
+      });
+    };
+
+    const submit = () => {
+      const value = input.value;
+      blank();
+      write(promptEl.textContent + value, 'echo');
+      input.value = '';
+      if (value.trim()) {
+        typed.push(value);
+        cursor = typed.length;
+      }
+      const result = lab.run(value);
+      if (result.clear) out.innerHTML = '';
+      else result.lines.forEach((line) => write(line));
+      sync();
+      scroll();
+    };
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submit();
+      } else if (event.key === 'ArrowUp') {
+        if (cursor > 0) {
+          cursor -= 1;
+          input.value = typed[cursor];
+          event.preventDefault();
+        }
+      } else if (event.key === 'ArrowDown') {
+        if (cursor < typed.length - 1) {
+          cursor += 1;
+          input.value = typed[cursor];
+        } else {
+          cursor = typed.length;
+          input.value = '';
+        }
+        event.preventDefault();
+      }
+    });
+
+    root.querySelectorAll('[data-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lab.reset();
+        typed.length = 0;
+        cursor = 0;
+        input.value = '';
+        out.innerHTML = '';
+        welcome();
+        sync();
+        scroll();
+        input.focus();
+      });
+    });
+
+    shell.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('[data-reset]')) return;
+      input.focus();
+    });
+
+    welcome();
+    sync();
+  }
+</script>
+
+<style>
+  .lab-block {
+    margin: 46px 0 10px;
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .term-shell {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: #0b1220;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .term-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .term-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3b4861;
+  }
+
+  .term-dots i:first-child {
+    background: #e06c75;
+  }
+
+  .term-dots i:nth-child(2) {
+    background: var(--color-amber);
+  }
+
+  .term-dots i:last-child {
+    background: var(--color-teal);
+  }
+
+  .term-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    direction: ltr;
+  }
+
+  .term-reset {
+    margin-inline-start: auto;
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(233, 236, 242, 0.18);
+    background: transparent;
+    color: var(--color-paper);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .term-reset:hover {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+
+  .term-body {
+    padding: 14px 16px 18px;
+    flex: 1 1 auto;
+    min-height: 380px;
+    max-height: 520px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 2;
+    text-align: left;
+    cursor: text;
+  }
+
+  .term-body :global(.out-line) {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 2;
+    color: var(--color-paper);
+  }
+
+  .term-body :global(.out-line.blank) {
+    height: 1em;
+  }
+
+  .term-body :global(.out-line.muted) {
+    color: #6f7d99;
+  }
+
+  .term-body :global(.out-line.echo) {
+    color: var(--color-paper);
+  }
+
+  .term-body :global(.out-line.echo)::first-letter {
+    color: var(--color-teal);
+  }
+
+  .term-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .term-prompt {
+    color: var(--color-teal);
+    white-space: nowrap;
+  }
+
+  .term-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    caret-color: var(--color-teal);
+  }
+
+  .lab-tasks {
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: var(--color-surface);
+    padding: 16px 18px 18px;
+  }
+
+  .lab-tasks-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .lab-tasks h3 {
+    margin: 0;
+    font-size: 1.02rem;
+  }
+
+  .lab-count {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-muted);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  .lab-count.is-full {
+    color: var(--color-ink);
+    background: var(--color-teal);
+    border-color: var(--color-teal);
+  }
+
+  .lab-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .lab-item {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    background: rgba(233, 236, 242, 0.03);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .lab-tick {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--color-line);
+    color: transparent;
+    font-size: 0.7rem;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    margin-top: 2px;
+  }
+
+  .lab-text {
+    min-width: 0;
+  }
+
+  .lab-hint {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-muted);
+    background: rgba(45, 212, 191, 0.1);
+    border-radius: 6px;
+    padding: 1px 7px;
+    white-space: nowrap;
+  }
+
+  .lab-done {
+    display: none;
+    margin-inline-start: 8px;
+    font-size: 0.72rem;
+    color: var(--color-teal);
+  }
+
+  .lab-item.is-done {
+    border-color: rgba(45, 212, 191, 0.45);
+    background: rgba(45, 212, 191, 0.08);
+  }
+
+  .lab-item.is-done .lab-tick {
+    background: var(--color-teal);
+    border-color: var(--color-teal);
+    color: var(--color-ink);
+  }
+
+  .lab-item.is-done .lab-text {
+    color: var(--color-paper);
+  }
+
+  .lab-item.is-done .lab-done {
+    display: inline;
+  }
+
+  .lab-finish {
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    color: var(--color-paper);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .lab-reset {
+    width: 100%;
+    justify-content: center;
+    margin-top: 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--color-paper);
+    border: 1px solid rgba(233, 236, 242, 0.18);
+    border-radius: 12px;
+    padding: 10px 18px;
+  }
+
+  .lab-reset:hover {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+
+  @media (max-width: 900px) {
+    .lab-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .term-body {
+      min-height: 320px;
+      max-height: 420px;
+      font-size: 0.8rem;
+    }
+  }
+</style>

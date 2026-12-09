@@ -16,6 +16,7 @@ const lessons = defineCollection({
     githubUrl: z.string().optional(),
     description: z.string(),
     prereq: z.string().optional(),
+    interactive: z.enum(['terminal']).optional(),
     quiz: z
       .array(
         z
