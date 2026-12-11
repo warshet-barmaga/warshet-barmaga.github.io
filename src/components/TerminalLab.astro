@@ -1,13 +1,14 @@
 ---
 import { TASKS as TASKS03 } from '../scripts/terminal-lab.js';
 import { TASKS as TASKS04 } from '../scripts/terminal-lab-04.js';
+import { TASKS as TASKS05 } from '../scripts/terminal-lab-05.js';
 
 interface Props {
   lang?: 'ar' | 'en';
   lesson?: number;
 }
 const { lang = 'ar', lesson = 3 } = Astro.props;
-const TASKS = lesson === 4 ? TASKS04 : TASKS03;
+const TASKS = lesson === 4 ? TASKS04 : lesson === 5 ? TASKS05 : TASKS03;
 
 const copy = {
   ar: {
@@ -94,10 +95,11 @@ const t = copy[lang];
 <script>
   import { createTerminalLab } from '../scripts/terminal-lab.js';
   import { createTerminalLab04 } from '../scripts/terminal-lab-04.js';
+  import { createTerminalLab05 } from '../scripts/terminal-lab-05.js';
 
   const root = document.getElementById('terminal-lab');
   if (root) {
-    const lab = root.dataset.lesson === '4' ? createTerminalLab04() : createTerminalLab();
+    const lab = root.dataset.lesson === '4' ? createTerminalLab04() : root.dataset.lesson === '5' ? createTerminalLab05() : createTerminalLab();
     const out = root.querySelector('[data-out]') as HTMLElement;
     const input = root.querySelector('[data-input]') as HTMLInputElement;
     const promptEl = root.querySelector('[data-prompt]') as HTMLElement;
