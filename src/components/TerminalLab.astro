@@ -390,14 +390,16 @@ const t = copy[lang];
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 
   .lab-item {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px 10px;
+    min-width: 0;
     padding: 8px 10px;
     border-radius: 11px;
     border: 1px solid transparent;
@@ -407,6 +409,7 @@ const t = copy[lang];
   }
 
   .lab-tick {
+    flex: 0 0 18px;
     width: 18px;
     height: 18px;
     border-radius: 50%;
@@ -420,17 +423,22 @@ const t = copy[lang];
   }
 
   .lab-text {
+    flex: 1 1 auto;
     min-width: 0;
   }
 
   .lab-hint {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
     font-family: var(--font-mono);
     font-size: 0.74rem;
     color: var(--color-muted);
     background: rgba(45, 212, 191, 0.1);
     border-radius: 6px;
     padding: 1px 7px;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .lab-done {
