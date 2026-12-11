@@ -5,34 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ديمو الـ Playground | ورشة البرمجة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
 <style>
-:root{--bg:#101827;--panel:#0b1220;--line:#223049;--text:#E9ECF2;--muted:#9aa5b8;--teal:#2DD4BF;--amber:#F0B429;--red:#ff6b6b}
+:root{--bg:#0B1220;--panel:#0D1727;--line:rgba(76,154,255,.30);--text:#E9F1FC;--muted:#8FA3BE;--teal:#4C9AFF;--amber:#FEBC2E;--red:#FF7A66}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;font-size:17px;line-height:1.6}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.6}
 .wrap{max-width:960px;margin:0 auto;padding:16px 12px 40px}
 h1{font-size:1.4rem;margin:8px 0 4px;color:var(--teal)}
 p.lead{margin:0 0 14px;color:var(--muted)}
 .tabs{display:flex;gap:8px;margin-bottom:0}
-.tab{flex:1;padding:12px 8px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;background:var(--panel);color:var(--muted);font:600 1rem 'Cairo',sans-serif;cursor:pointer}
+.tab{flex:1;padding:12px 8px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;background:var(--panel);color:var(--muted);font:600 1rem 'Noto Sans Arabic',system-ui,sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:var(--bg);color:var(--teal);border-color:var(--teal)}
 .pane{border:1px solid var(--line);border-radius:0 0 10px 10px;background:var(--panel);padding:0;display:none}
 .pane.active{display:block}
 .note{padding:10px 12px;font-size:.9rem;color:var(--amber);border-top:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);direction:ltr}
-.bar span{font:400 .85rem 'JetBrains Mono',monospace;color:var(--muted)}
-button.run{background:var(--teal);color:#06231f;border:0;border-radius:8px;padding:10px 20px;font:700 1rem 'Cairo',sans-serif;cursor:pointer;min-height:44px}
-button.sec{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:600 .9rem 'Cairo',sans-serif;cursor:pointer;min-height:44px;margin-inline-start:8px}
+.bar span{font:400 .85rem 'DejaVu Sans Mono',monospace;color:var(--muted)}
+button.run{background:var(--teal);color:#08111F;border:0;border-radius:8px;padding:10px 20px;font:700 1rem 'Noto Sans Arabic',system-ui,sans-serif;cursor:pointer;min-height:44px}
+button.sec{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:600 .9rem 'Noto Sans Arabic',system-ui,sans-serif;cursor:pointer;min-height:44px;margin-inline-start:8px}
 #editor{height:280px;direction:ltr}
-.out{direction:ltr;text-align:left;background:#060b14;border-top:1px solid var(--line);font:400 15px/1.5 'JetBrains Mono',monospace;padding:10px 12px;min-height:150px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.out{direction:ltr;text-align:left;background:#0D1727;border-top:1px solid var(--line);font:400 15px/1.5 'DejaVu Sans Mono',monospace;padding:10px 12px;min-height:150px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 .out .cmd{color:var(--teal)} .out .err{color:var(--red)} .out .dim{color:var(--muted)}
-#term{height:380px;direction:ltr;padding:8px;background:#060b14}
+#term{height:380px;direction:ltr;padding:8px;background:#0D1727}
 .xterm{height:100%}
 #term{overflow:hidden}
-.xterm .xterm-viewport{background-color:#060b14!important;scrollbar-width:thin;scrollbar-color:#223049 #060b14}
+.xterm .xterm-viewport{background-color:#0D1727!important;scrollbar-width:thin;scrollbar-color:rgba(76,154,255,.30) #0D1727}
 html,body{overflow-x:hidden}
-.hint{padding:8px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace}
+.hint{padding:8px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);direction:ltr;text-align:left;font-family:'DejaVu Sans Mono',monospace}
 @media(max-width:600px){html,body{font-size:16px}.wrap{padding:10px 8px 30px}#editor{height:260px}#term{height:340px}}
 </style>
 </head>
@@ -80,9 +80,9 @@ for (let i = 1; i <= count; i++) {
 let editor;
 require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs'}});
 require(['vs/editor/editor.main'],function(){
-  monaco.editor.defineTheme('warsha',{base:'vs-dark',inherit:true,rules:[],colors:{'editor.background':'#0b1220'}});
+  monaco.editor.defineTheme('warsha',{base:'vs-dark',inherit:true,rules:[],colors:{'editor.background':'#0D1727'}});
   editor=monaco.editor.create(document.getElementById('editor'),{value:SAMPLE,language:'javascript',theme:'warsha',
-    fontFamily:"'JetBrains Mono',monospace",fontSize:15,minimap:{enabled:false},automaticLayout:true,scrollBeyondLastLine:false,wordWrap:'on',lineNumbersMinChars:3,padding:{top:8}});
+    fontFamily:"'DejaVu Sans Mono',monospace",fontSize:15,minimap:{enabled:false},automaticLayout:true,scrollBeyondLastLine:false,wordWrap:'on',lineNumbersMinChars:3,padding:{top:8}});
   window.__editorReady=true;
 });
 const out=document.getElementById('out');
@@ -118,7 +118,7 @@ function resolve(p){
 }
 function node(parts){let n=root;for(const s of parts){if(!n||n.t!=='d'||!(s in n.c))return null;n=n.c[s]}return n}
 const path=parts=>'/'+parts.join('/');
-const term=new Terminal({fontFamily:"'JetBrains Mono',monospace",fontSize:15,cursorBlink:true,convertEol:true,theme:{background:'#060b14',foreground:'#E9ECF2',cursor:'#2DD4BF'}});
+const term=new Terminal({fontFamily:"'DejaVu Sans Mono',monospace",fontSize:15,cursorBlink:true,convertEol:true,theme:{background:'#0D1727',foreground:'#E9F1FC',cursor:'#4C9AFF'}});
 const fit=new FitAddon.FitAddon(); term.loadAddon(fit);
 term.open(document.getElementById('term'));
 const C={t:'\x1b[36m',g:'\x1b[32m',b:'\x1b[34m',r:'\x1b[31m',x:'\x1b[0m'};
@@ -184,7 +184,7 @@ function show(n){
 document.getElementById('t1').onclick=()=>show(1);
 document.getElementById('t2').onclick=()=>show(2);
 document.getElementById('focusTerm').onclick=()=>term.focus();
-if(document.fonts)document.fonts.ready.then(()=>{term.options.fontFamily="'JetBrains Mono',monospace"});
+if(document.fonts)document.fonts.ready.then(()=>{term.options.fontFamily="'DejaVu Sans Mono',monospace"});
 addEventListener('resize',()=>{if(document.getElementById('p2').classList.contains('active'))fit.fit()});
 </script>
 </body>
