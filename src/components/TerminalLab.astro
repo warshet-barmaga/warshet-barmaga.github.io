@@ -1,10 +1,13 @@
 ---
-import { TASKS } from '../scripts/terminal-lab.js';
+import { TASKS as TASKS03 } from '../scripts/terminal-lab.js';
+import { TASKS as TASKS04 } from '../scripts/terminal-lab-04.js';
 
 interface Props {
   lang?: 'ar' | 'en';
+  lesson?: number;
 }
-const { lang = 'ar' } = Astro.props;
+const { lang = 'ar', lesson = 3 } = Astro.props;
+const TASKS = lesson === 4 ? TASKS04 : TASKS03;
 
 const copy = {
   ar: {
@@ -35,7 +38,7 @@ const copy = {
 const t = copy[lang];
 ---
 
-<section class="lab-block" id="terminal-lab" aria-labelledby="terminal-lab-title">
+<section class="lab-block" id="terminal-lab" data-lesson={String(lesson)} aria-labelledby="terminal-lab-title">
   <h2 class="sec" id="terminal-lab-title">{t.title}</h2>
   <p class="sec-sub">{t.sub}</p>
 
@@ -90,10 +93,11 @@ const t = copy[lang];
 
 <script>
   import { createTerminalLab } from '../scripts/terminal-lab.js';
+  import { createTerminalLab04 } from '../scripts/terminal-lab-04.js';
 
   const root = document.getElementById('terminal-lab');
   if (root) {
-    const lab = createTerminalLab();
+    const lab = root.dataset.lesson === '4' ? createTerminalLab04() : createTerminalLab();
     const out = root.querySelector('[data-out]') as HTMLElement;
     const input = root.querySelector('[data-input]') as HTMLInputElement;
     const promptEl = root.querySelector('[data-prompt]') as HTMLElement;

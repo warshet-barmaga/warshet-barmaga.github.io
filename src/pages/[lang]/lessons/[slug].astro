@@ -51,7 +51,7 @@ const durUnit = durMatch ? durMatch[2] : rawDur;
       <Content />
     </article>
 
-    {entry.data.interactive === 'terminal' && <TerminalLab lang={lang} />}
+    {entry.data.interactive === 'terminal' && <TerminalLab lang={lang} lesson={entry.data.lesson} />}
 
     <LessonProgress lang={lang} slug={entry.data.slug} total={publishedLessons.length} />
 

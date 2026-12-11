@@ -54,7 +54,7 @@ const m0Titles: { ar: string; en: string; status: Status }[] = [
   { ar: 'الكمبيوتر بيشتغل إزاي؟', en: 'How Does a Computer Work?', status: 'published' },
   { ar: 'الملفات والمجلدات والمسارات والامتدادات', en: 'Files, Folders, Paths and Extensions', status: 'published' },
   { ar: 'الـ Terminal: أول أداة في إيدك', en: 'The Terminal: Your First Tool', status: 'published' },
-  { ar: 'التعامل مع الملفات والمجلدات', en: 'Working with Files & Directories', status: 'planned' },
+  { ar: 'التعامل مع الملفات والمجلدات', en: 'Working with Files & Directories', status: 'published' },
   { ar: 'يعني إيه Process؟', en: 'What Is a Process?', status: 'planned' },
   { ar: 'من الكود للتطبيق اللي شغال', en: 'From Code to a Running Application', status: 'planned' },
   { ar: 'ليه الـ DevOps موجود؟', en: 'Why DevOps Exists', status: 'planned' },
