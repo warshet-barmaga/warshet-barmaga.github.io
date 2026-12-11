@@ -203,12 +203,12 @@ const title = `${copy.title} — ${t.brand}`;
   }
 
   .labs-jump a:hover {
-    border-color: var(--color-teal);
+    border-color: var(--color-accent);
     color: #fff;
   }
 
   .labs-jump-count {
-    color: var(--color-teal);
+    color: var(--color-accent);
     font-family: var(--font-mono);
     font-size: 0.8rem;
   }
@@ -231,7 +231,7 @@ const title = `${copy.title} — ${t.brand}`;
 
   .labs-group-kicker {
     margin: 0 0 4px;
-    color: var(--color-teal);
+    color: var(--color-accent);
     font-size: 0.8rem;
     letter-spacing: 0.04em;
   }
@@ -272,8 +272,8 @@ const title = `${copy.title} — ${t.brand}`;
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background: rgba(45, 212, 191, 0.14);
-    color: var(--color-teal);
+    background: rgba(76, 154, 255, 0.14);
+    color: var(--color-accent);
     font-family: var(--font-mono);
     font-size: 0.82rem;
     flex: none;
@@ -296,7 +296,7 @@ const title = `${copy.title} — ${t.brand}`;
     gap: 10px;
     align-items: baseline;
     margin: 0 0 12px;
-    color: #cfd8e8;
+    color: #A6BAD4;
   }
 
   .lab-row-label {
@@ -323,7 +323,7 @@ const title = `${copy.title} — ${t.brand}`;
     border-radius: 12px;
     border: 1px solid var(--color-line);
     background: var(--color-ink-deep);
-    color: #9ef3e6;
+    color: #7BE0FF;
     font-family: var(--font-mono);
     font-size: 0.84rem;
     line-height: 1.9;
@@ -334,7 +334,7 @@ const title = `${copy.title} — ${t.brand}`;
   .lab-steps {
     margin: 0;
     padding-inline-start: 22px;
-    color: #cfd8e8;
+    color: #A6BAD4;
   }
 
   .lab-steps li {
@@ -347,8 +347,8 @@ const title = `${copy.title} — ${t.brand}`;
   .lab-note :global(code) {
     font-family: var(--font-mono);
     font-size: 0.86em;
-    background: rgba(45, 212, 191, 0.12);
-    color: #9ef3e6;
+    background: rgba(76, 154, 255, 0.12);
+    color: #7BE0FF;
     padding: 2px 6px;
     border-radius: 6px;
     white-space: nowrap;
@@ -360,13 +360,13 @@ const title = `${copy.title} — ${t.brand}`;
     border-radius: 12px;
     border: 1px solid var(--color-line);
     background: var(--color-surface-2);
-    color: #cfd8e8;
+    color: #A6BAD4;
     line-height: 1.8;
     font-size: 0.94rem;
   }
 
   .lab-note.is-check {
-    border-color: rgba(45, 212, 191, 0.35);
+    border-color: rgba(76, 154, 255, 0.32);
   }
 
   .lab-note-label {
@@ -379,7 +379,7 @@ const title = `${copy.title} — ${t.brand}`;
   .lab-anchor {
     display: inline-block;
     margin-top: 4px;
-    color: var(--color-teal);
+    color: var(--color-accent);
     font-size: 0.86rem;
     text-decoration: none;
   }
@@ -409,6 +409,20 @@ const title = `${copy.title} — ${t.brand}`;
     .lab-code {
       font-size: 0.8rem;
       padding: 10px 12px;
+    }
+
+    .lab-steps :global(code),
+    .lab-row-text :global(code),
+    .lab-note :global(code) {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .lab-note,
+    .lab-row-text,
+    .lab-steps li {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
   }
 </style>
